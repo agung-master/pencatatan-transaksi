@@ -1280,13 +1280,13 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
           <button type="button" class="chip" id="ksOto" aria-pressed="true">Otomatis: nyala</button>
         </div>
       </div>
-      <div class="ks-catatan" id="ksCatatan"><b>Kurs tengah (mid-market)</b>, bukan kurs jual/beli bank atau money changer. Harga di loket biasanya lebih mahal beberapa persen. Kurs fiat dari penyedia gratis diperbarui sumbernya sekitar sekali sehari; kartu <b>Live</b> di bawah bergerak tiap beberapa detik.</div>
+      <div class="ks-catatan" id="ksCatatan"><b>Kurs tengah (mid-market)</b>, bukan kurs jual/beli bank atau money changer. Harga di loket biasanya lebih mahal beberapa persen. Kurs fiat dari penyedia gratis diperbarui sumbernya sekitar sekali sehari; kartu <b>Harga langsung</b> di bawah bergerak tiap beberapa detik.</div>
     </div>
 
     <div class="kartu" id="ksLive">
-      <div class="ks-live-kop"><h3><span class="ks-dot" id="ksLiveDot"></span>Live</h3><small id="ksLiveWaktu">menunggu data…</small></div>
+      <div class="ks-live-kop"><h3><span class="ks-dot" id="ksLiveDot"></span>Harga langsung</h3><small id="ksLiveWaktu">menunggu data…</small></div>
       <div class="ks-tiles" id="ksTiles"></div>
-      <div class="hint" id="ksLiveKet">USD/IDR, kripto, dan emas dihitung dari pasar Binance (USDT, PAXG) dan bergerak real-time. Perak memakai harga spot harian.</div>
+      <div class="hint" id="ksLiveKet">Harga emas, Bitcoin, dan Ethereum bergerak langsung (diperbarui tiap beberapa detik). Dolar, euro, dan perak diperbarui sekali sehari. Panah menunjukkan perubahan dibanding kemarin.</div>
     </div>
 
     <div class="kartu" id="ksKonv">
@@ -4604,22 +4604,21 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
       if (p !== undefined && nilaiNum !== null && p !== nilaiNum) kls = nilaiNum > p ? ' naik' : ' turun';
       K.tilePrev[id] = nilaiNum;
       return '<div class="ks-tile' + kls + '"><small>' + esc(label) + '</small><b>' + nilaiTeks + '</b>' +
-        '<div class="sub"><span><span class="tag' + (tag === 'LIVE' ? ' live' : '') + '">' + tag + '</span> ' + (sub || '') + '</span>' + pill(chg) + '</div></div>';
+        '<div class="sub"><span><span class="tag' + (tag === 'LANGSUNG' ? ' live' : '') + '">' + tag + '</span> ' + (sub || '') + '</span>' + pill(chg) + '</div></div>';
     }
     function renderTiles() {
       var el = $('ksTiles'); if (!el) return;
       var L = K.L || {}, h = '', tengah = nilai('USD', 'IDR');
-      if (L.usdidr) h += tile('usd', 'USD / IDR', 'Rp' + fmt(L.usdidr, 2), L.usdidr, L.usdidrChg, 'LIVE', tengah ? 'tengah ' + fmt(tengah, 0) : '');
-      else if (tengah) h += tile('usd', 'USD / IDR', 'Rp' + fmt(tengah, 2), tengah, ubah('USD', 'IDR'), 'HARIAN', '');
-      if (L.emas) h += tile('emas', 'Emas / gram (spot)', rp(L.emas), L.emas, L.emasChg, 'LIVE', '');
-      else if (logamGram('XAU')) h += tile('emas', 'Emas / gram (spot)', rp(logamGram('XAU')), logamGram('XAU'), logamUbah('XAU'), 'HARIAN', '');
-      if (L.btc) h += tile('btc', 'Bitcoin (BTC)', rp(L.btc), L.btc, L.btcChg, 'LIVE', '');
-      else if (K.B && K.B.r.BTC && K.B.r.IDR) { var bt = K.B.r.IDR / K.B.r.BTC; h += tile('btc', 'Bitcoin (BTC)', rp(bt), bt, logamUbah('BTC'), 'HARIAN', ''); }
-      if (L.eth) h += tile('eth', 'Ethereum (ETH)', rp(L.eth), L.eth, L.ethChg, 'LIVE', '');
-      else if (K.B && K.B.r.ETH && K.B.r.IDR) { var et = K.B.r.IDR / K.B.r.ETH; h += tile('eth', 'Ethereum (ETH)', rp(et), et, logamUbah('ETH'), 'HARIAN', ''); }
-      if (logamGram('XAG')) h += tile('perak', 'Perak / gram (spot)', 'Rp' + fmt(logamGram('XAG'), 0), logamGram('XAG'), logamUbah('XAG'), 'HARIAN', '');
+      if (tengah) h += tile('usd', 'Dolar AS (1 USD)', 'Rp' + fmt(tengah, 2), tengah, ubah('USD', 'IDR'), 'HARIAN', '');
+      if (L.emas) h += tile('emas', 'Emas per gram', rp(L.emas), L.emas, L.emasChg, 'LANGSUNG', '');
+      else if (logamGram('XAU')) h += tile('emas', 'Emas per gram', rp(logamGram('XAU')), logamGram('XAU'), logamUbah('XAU'), 'HARIAN', '');
+      if (L.btc) h += tile('btc', 'Bitcoin', rp(L.btc), L.btc, L.btcChg, 'LANGSUNG', '');
+      else if (K.B && K.B.r.BTC && K.B.r.IDR) { var bt = K.B.r.IDR / K.B.r.BTC; h += tile('btc', 'Bitcoin', rp(bt), bt, logamUbah('BTC'), 'HARIAN', ''); }
+      if (L.eth) h += tile('eth', 'Ethereum', rp(L.eth), L.eth, L.ethChg, 'LANGSUNG', '');
+      else if (K.B && K.B.r.ETH && K.B.r.IDR) { var et = K.B.r.IDR / K.B.r.ETH; h += tile('eth', 'Ethereum', rp(et), et, logamUbah('ETH'), 'HARIAN', ''); }
+      if (logamGram('XAG')) h += tile('perak', 'Perak per gram', 'Rp' + fmt(logamGram('XAG'), 0), logamGram('XAG'), logamUbah('XAG'), 'HARIAN', '');
       var eur = nilai('EUR', 'IDR');
-      if (eur) h += tile('eur', 'EUR / IDR', 'Rp' + fmt(eur, 2), eur, ubah('EUR', 'IDR'), 'HARIAN', '');
+      if (eur) h += tile('eur', 'Euro (1 EUR)', 'Rp' + fmt(eur, 2), eur, ubah('EUR', 'IDR'), 'HARIAN', '');
       el.innerHTML = h || '<div class="ks-muat" style="grid-column:1/-1">Menunggu data…</div>';
     }
 
