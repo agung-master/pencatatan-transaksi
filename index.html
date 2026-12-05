@@ -974,8 +974,9 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
 .ks-cari input{padding-left:38px}
 .ks-cari .ic{position:absolute;left:12px;top:50%;margin-top:-9px;width:18px;height:18px;color:var(--abu);pointer-events:none}
 .ks-jml{font-size:12.5px;color:var(--abu);margin:2px 0 6px}
-.ks-daftar{display:flex;flex-direction:column}
-.ks-row{display:flex;align-items:center;gap:11px;padding:10px 4px;border-bottom:1px solid var(--garis);cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 56px;border-radius:10px}
+.ks-daftar{display:flex;flex-direction:column;max-height:min(460px,60vh);max-height:min(460px,60dvh);overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--garis);border-radius:14px;padding:0 6px}
+.ks-daftar::-webkit-scrollbar{width:8px}.ks-daftar::-webkit-scrollbar-thumb{background:var(--garis);border-radius:8px}
+.ks-row{display:flex;align-items:center;gap:10px;padding:7px 4px;border-bottom:1px solid var(--garis);cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 56px;border-radius:10px}
 .ks-row:last-child{border-bottom:0}
 @media (hover:hover){.ks-row:hover{background:var(--biru-muda)}}
 .ks-row .nm{flex:1;min-width:0}
@@ -1023,6 +1024,7 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
   #v-kurs>.subhead,#v-kurs>.ks-status{grid-column:1/-1}
   #v-kurs>#ksDaftarKartu{grid-column:2;grid-row:3/span 40}
   .ks-tiles{grid-template-columns:1fr 1fr}
+  .ks-daftar{max-height:calc(100vh - 470px);min-height:360px}
 }
 @media screen and (min-width:1100px) and (min-height:760px){#v-kurs>#ksKonv{position:sticky;top:20px}}
 @media print{#v-kurs,#ksDet{display:none!important}}
@@ -4488,9 +4490,12 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
     }
     async function muatKemarin() {
       if (!K.B || !/^\d{4}-\d{2}-\d{2}$/.test(K.B.tgl)) return;
-      var d = addDays(K.B.tgl, -1);
-      if (K.P && K.P.tgl === d) return;
-      try { var p = await ambilB(d); p.tgl = d; K.P = p; } catch (e) { /* tanpa data kemarin: kolom perubahan kosong */ }
+      for (var i = 1; i <= 3; i++) {                 // rilis harian kadang kosong: coba sampai 3 hari ke belakang
+        var d = addDays(K.B.tgl, -i);
+        if (K.P && K.P.tgl === d) return;
+        try { var p = await ambilB(d); p.tgl = d; K.P = p; return; } catch (e) { /* coba hari sebelumnya */ }
+      }
+      K.P = null;
     }
 
     function ringkas(o) {
@@ -4684,7 +4689,7 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
         return a.c < b.c ? -1 : a.c > b.c ? 1 : 0;
       });
       $('ksTotal').textContent = kodes.length + ' mata uang';
-      $('ksJmlInfo').textContent = 'Menampilkan ' + arr.length + ' · harga 1 satuan dalam ' + K.base + (K.B && K.P ? ' · perubahan vs kemarin' : '');
+      $('ksJmlInfo').textContent = 'Menampilkan ' + arr.length + ' · harga 1 satuan dalam ' + K.base + (K.B && K.P ? ' · perubahan vs ' + tglPendek(K.P.tgl) : ' · data perubahan harian belum tersedia') + ' · gulir daftar untuk melihat semua';
       if (!arr.length) { el.innerHTML = '<div class="kosong">' + (K.filter === 'fav' && !q ? 'Belum ada favorit. Tekan ★ pada mata uang untuk menambahkan.' : 'Tidak ada mata uang yang cocok.') + '</div>'; return; }
       var star = '<svg class="ic" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
       el.innerHTML = arr.map(function (x) {
