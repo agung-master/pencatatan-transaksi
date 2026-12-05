@@ -907,6 +907,127 @@ html[data-tema="gelap"] .onb-fitur .ik{background:#1b2c3f;color:#6db6ff}
 .spark .sk{fill:var(--skel);animation:skelDenyut 1.2s ease-in-out infinite alternate}
 @keyframes skelDenyut{from{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.spark .sk{animation:none}}
+
+/* ================= v8: menu KURS (nilai tukar dunia, kripto & emas) ================= */
+#v-kurs .ks-status{display:flex;flex-direction:column;gap:10px}
+.ks-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ks-dot{width:10px;height:10px;border-radius:50%;background:var(--abu);flex:none;box-shadow:0 0 0 0 transparent}
+.ks-dot.ok{background:var(--hijau);animation:ksDenyut 2s infinite}
+.ks-dot.basi{background:var(--oranye)}
+.ks-dot.err{background:var(--merah)}
+@keyframes ksDenyut{0%{box-shadow:0 0 0 0 rgba(26,138,74,.5)}70%,100%{box-shadow:0 0 0 8px rgba(26,138,74,0)}}
+.ks-bar .ks-teks{flex:1;min-width:180px;font-size:13px;line-height:1.35}
+.ks-bar .ks-teks b{display:block;font-size:14px}
+.ks-bar .ks-teks small{color:var(--abu);display:block}
+.ks-tombol{display:flex;gap:8px;align-items:center}
+.ks-tombol .chip{display:inline-flex;align-items:center;gap:6px}
+.ks-tombol .chip.mati{background:var(--chip);color:var(--abu)}
+.ks-tombol .ic{width:15px;height:15px}
+.ks-tombol .putar .ic{animation:p .8s linear infinite}
+.ks-catatan{font-size:12px;color:var(--abu);line-height:1.45}
+.ks-catatan b{color:var(--teks)}
+
+.ks-live-kop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.ks-live-kop h3{margin:0}
+.ks-live-kop small{color:var(--abu);font-size:12px}
+.ks-live-kop .ks-dot{display:inline-block;margin-right:6px;vertical-align:middle}
+.ks-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ks-tile{background:var(--chip);border-radius:14px;padding:11px 12px;min-width:0;position:relative;overflow:hidden}
+.ks-tile small{display:block;color:var(--abu);font-size:11.5px;font-weight:600}
+.ks-tile b{display:block;font-size:clamp(13px,3.8vw,16.5px);margin-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ks-tile .sub{display:flex;justify-content:space-between;gap:6px;align-items:center;margin-top:3px;font-size:11px;color:var(--abu)}
+.ks-tile .tag{font-size:10px;font-weight:800;letter-spacing:.3px;padding:1px 6px;border-radius:999px;background:var(--biru-muda);color:var(--biru)}
+.ks-tile .tag.live{background:#e6f6ec;color:#14632f}
+html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
+.ks-tile.naik{animation:ksNaik .9s}
+.ks-tile.turun{animation:ksTurun .9s}
+@keyframes ksNaik{0%{background:rgba(26,138,74,.35)}100%{background:var(--chip)}}
+@keyframes ksTurun{0%{background:rgba(198,40,40,.32)}100%{background:var(--chip)}}
+.ks-d{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ks-d.p{color:var(--hijau)}.ks-d.n{color:var(--merah)}.ks-d.z{color:var(--abu)}
+
+.ks-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin-bottom:12px}
+.ks-swap{width:42px;height:42px;border-radius:50%;border:0;background:var(--biru);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .3s}
+.ks-swap:active{transform:rotate(180deg) scale(.92)}
+.ks-swap .ic{width:20px;height:20px}
+.ks-hasil{background:linear-gradient(135deg,var(--biru),var(--biru-tua));color:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.ks-hasil small{display:block;opacity:.85;font-size:12.5px}
+.ks-hasil b{display:block;font-size:27px;letter-spacing:-.3px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;margin:2px 0}
+.ks-hasil .inv{font-size:12.5px;opacity:.9;display:flex;flex-wrap:wrap;gap:4px 14px}
+.ks-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ks-chips .chip{padding:6px 10px;font-size:12.5px}
+.ks-fav{border-top:1px solid var(--garis);padding-top:10px}
+.ks-fav h4{margin:0 0 6px;font-size:13px;color:var(--abu)}
+.ks-favrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--garis);font-size:14px}
+.ks-favrow:last-child{border-bottom:0}
+.ks-favrow span.n{flex:1;min-width:0}
+.ks-favrow b{font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
+
+.ks-flag{position:relative;width:34px;height:24px;border-radius:5px;background:var(--chip);flex:none;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:800;color:var(--abu);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.ks-flag img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+.ks-kontrol{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:12px}
+.ks-kontrol .row2{align-items:end}
+.ks-kontrol .f{margin:0}
+.ks-cari{position:relative}
+.ks-cari input{padding-left:38px}
+.ks-cari .ic{position:absolute;left:12px;top:50%;margin-top:-9px;width:18px;height:18px;color:var(--abu);pointer-events:none}
+.ks-jml{font-size:12.5px;color:var(--abu);margin:2px 0 6px}
+.ks-daftar{display:flex;flex-direction:column}
+.ks-row{display:flex;align-items:center;gap:11px;padding:10px 4px;border-bottom:1px solid var(--garis);cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 56px;border-radius:10px}
+.ks-row:last-child{border-bottom:0}
+@media (hover:hover){.ks-row:hover{background:var(--biru-muda)}}
+.ks-row .nm{flex:1;min-width:0}
+.ks-row .nm b{display:block;font-size:14.5px}
+.ks-row .nm small{display:block;color:var(--abu);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ks-row .nl{text-align:right;min-width:0}
+.ks-row .nl b{display:block;font-size:14.5px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ks-row .nl .ks-d{font-size:12px}
+.ks-bintang{border:0;background:none;color:var(--abu);cursor:pointer;padding:6px;border-radius:50%;display:flex;flex:none}
+.ks-bintang .ic{width:20px;height:20px}
+.ks-bintang.on{color:#e0a800}
+.ks-bintang.on .ic{fill:currentColor}
+
+#ksDet .kartu{max-width:640px;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain}
+.ks-dkop{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.ks-dkop .nm{flex:1;min-width:0}
+.ks-dkop h3{font-size:18px;margin:0}
+.ks-dkop small{color:var(--abu)}
+.ks-dbesar{font-size:26px;font-weight:800;letter-spacing:-.3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ks-dsub{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:2px 0 12px;font-size:13px;color:var(--abu)}
+.ks-grafik{position:relative;margin:4px 0 8px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ks-grafik svg{display:block;width:100%;height:auto;overflow:visible}
+.ks-grafik .ket{font-size:11px;fill:var(--abu)}
+.ks-grafik .grid{stroke:var(--garis);stroke-width:1;stroke-dasharray:3 4}
+.ks-tip{position:absolute;top:0;transform:translateX(-50%);background:var(--teks);color:var(--kartu);border-radius:10px;padding:5px 9px;font-size:12px;line-height:1.3;pointer-events:none;white-space:nowrap;display:none;z-index:2}
+.ks-tip b{display:block;font-size:13px}
+.ks-stat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.ks-stat div{background:var(--chip);border-radius:12px;padding:8px 10px;min-width:0}
+.ks-stat small{display:block;color:var(--abu);font-size:11px}
+.ks-stat b{display:block;font-size:13px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.ks-tabel{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:12px}
+.ks-tabel th{text-align:left;color:var(--abu);font-size:11.5px;font-weight:700;padding:4px 0}
+.ks-tabel td{padding:6px 0;border-top:1px solid var(--garis);font-variant-numeric:tabular-nums}
+.ks-tabel td:last-child,.ks-tabel th:last-child{text-align:right}
+.ks-dua{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ks-cek{display:flex;gap:10px;align-items:flex-start;background:var(--chip);border-radius:12px;padding:10px 12px;font-size:12.5px;margin-bottom:12px;line-height:1.45}
+.ks-cek b{font-variant-numeric:tabular-nums}
+.ks-ok{color:var(--hijau);font-weight:800}.ks-warn{color:var(--oranye);font-weight:800}
+.ks-muat{text-align:center;color:var(--abu);padding:30px 8px;font-size:13px}
+@media (max-width:520px){.ks-stat{grid-template-columns:1fr 1fr}.ks-dua{grid-template-columns:1fr}}
+
+@media screen and (min-width:1100px){
+  #v-kurs{display:grid;grid-template-columns:minmax(340px,440px) minmax(0,1fr);column-gap:24px;row-gap:0;align-items:start}
+  #v-kurs>*{grid-column:1}
+  #v-kurs>.subhead,#v-kurs>.ks-status{grid-column:1/-1}
+  #v-kurs>#ksDaftarKartu{grid-column:2;grid-row:3/span 40}
+  .ks-tiles{grid-template-columns:1fr 1fr}
+}
+@media screen and (min-width:1100px) and (min-height:760px){#v-kurs>#ksKonv{position:sticky;top:20px}}
+@media print{#v-kurs,#ksDet{display:none!important}}
+@media (prefers-reduced-motion:reduce){.ks-dot.ok,.ks-tile.naik,.ks-tile.turun,.ks-tombol .putar .ic{animation:none}}
+.ks-chips .chip.mati{background:var(--chip);color:var(--abu)}
 </style>
 </head>
 <body>
@@ -1141,6 +1262,61 @@ html[data-tema="gelap"] .onb-fitur .ik{background:#1b2c3f;color:#6db6ff}
     <div class="doc" id="laporanDoc"><div class="kosong">Memuat…</div></div>
   </section>
 
+  <!-- ================= KURS ================= -->
+  <section id="v-kurs" class="hide">
+    <div class="subhead">
+      <button type="button" class="kembali" data-go="beranda" aria-label="Kembali"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div><h2>Kurs Dunia</h2><small>Nilai tukar mata uang, kripto &amp; emas</small></div>
+    </div>
+
+    <div class="kartu ks-status" id="ksStatus">
+      <div class="ks-bar">
+        <span class="ks-dot" id="ksDot"></span>
+        <div class="ks-teks"><b id="ksSumber">Memuat kurs…</b><small id="ksWaktu"></small></div>
+        <div class="ks-tombol">
+          <button type="button" class="chip" id="ksSegar"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Segarkan</button>
+          <button type="button" class="chip" id="ksOto" aria-pressed="true">Otomatis: nyala</button>
+        </div>
+      </div>
+      <div class="ks-catatan" id="ksCatatan"><b>Kurs tengah (mid-market)</b>, bukan kurs jual/beli bank atau money changer. Harga di loket biasanya lebih mahal beberapa persen. Kurs fiat dari penyedia gratis diperbarui sumbernya sekitar sekali sehari; kartu <b>Live</b> di bawah bergerak tiap beberapa detik.</div>
+    </div>
+
+    <div class="kartu" id="ksLive">
+      <div class="ks-live-kop"><h3><span class="ks-dot" id="ksLiveDot"></span>Live</h3><small id="ksLiveWaktu">menunggu data…</small></div>
+      <div class="ks-tiles" id="ksTiles"></div>
+      <div class="hint" id="ksLiveKet">USD/IDR, kripto, dan emas dihitung dari pasar Binance (USDT, PAXG) dan bergerak real-time. Perak memakai harga spot harian.</div>
+    </div>
+
+    <div class="kartu" id="ksKonv">
+      <div class="kepala-kartu"><h3>Konverter</h3><button type="button" class="link" id="ksReset">Atur ulang</button></div>
+      <div class="f" style="margin-top:8px"><label for="ksJml">Jumlah</label><input id="ksJml" inputmode="decimal" autocomplete="off" value="1" placeholder="mis. 1.500,50"></div>
+      <div class="ks-pair">
+        <select id="ksDari" aria-label="Dari mata uang"></select>
+        <button type="button" class="ks-swap" id="ksTukar" aria-label="Tukar arah"><svg class="ic" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg></button>
+        <select id="ksKe" aria-label="Ke mata uang"></select>
+      </div>
+      <div class="ks-hasil" aria-live="polite"><small id="ksHasilLabel">—</small><b id="ksHasil">—</b><div class="inv" id="ksInv"></div></div>
+      <div class="ks-chips" id="ksChips"></div>
+      <div class="ks-fav" id="ksFavBox"><h4>Jumlah yang sama di mata uang favorit</h4><div id="ksFavHasil"></div></div>
+    </div>
+
+    <div class="kartu" id="ksDaftarKartu">
+      <div class="kepala-kartu"><h3>Semua mata uang</h3><small class="kecil" id="ksTotal" style="color:var(--abu)"></small></div>
+      <div class="ks-kontrol" style="margin-top:10px">
+        <div class="ks-cari"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="ksCari" type="search" autocomplete="off" placeholder="Cari kode / nama / negara (mis. riyal, SAR, jepang)"></div>
+        <div class="seg" id="ksFilter" style="margin:0"><button type="button" data-f="semua" class="aktif">Semua</button><button type="button" data-f="utama">Utama</button><button type="button" data-f="fav">★ Favorit</button></div>
+        <div class="row2">
+          <div class="f"><label for="ksBase">Nilai dalam</label><select id="ksBase"></select></div>
+          <div class="f"><label for="ksUrut">Urutkan</label><select id="ksUrut">
+            <option value="kode">Kode A–Z</option><option value="nama">Nama A–Z</option><option value="tinggi">Nilai tertinggi</option><option value="rendah">Nilai terendah</option><option value="naik">Naik terbesar</option><option value="turun">Turun terbesar</option>
+          </select></div>
+        </div>
+      </div>
+      <div class="ks-jml" id="ksJmlInfo"></div>
+      <div class="ks-daftar" id="ksDaftar"><div class="ks-muat">Memuat daftar kurs…</div></div>
+    </div>
+  </section>
+
   <!-- ================= PENGATURAN ================= -->
   <section id="v-pengaturan" class="hide">
     <div class="subhead">
@@ -1196,9 +1372,10 @@ html[data-tema="gelap"] .onb-fitur .ik{background:#1b2c3f;color:#6db6ff}
   <button type="button" id="nav-transaksi" data-go="transaksi"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Transaksi</button>
   <button type="button" id="nav-riwayat" data-go="riwayat"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Riwayat</button>
   <button type="button" id="nav-laporan" data-go="laporan"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Laporan</button>
+  <button type="button" id="nav-kurs" data-go="kurs"><svg class="ic" viewBox="0 0 24 24"><path d="M3 8h13"/><path d="m12.5 4.5 3.5 3.5-3.5 3.5"/><path d="M21 16H8"/><path d="m11.5 12.5-3.5 3.5 3.5 3.5"/></svg>Kurs</button>
   <button type="button" id="nav-pengaturan" data-go="pengaturan"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Atur</button>
   <button type="button" class="nav-keluar hide" id="navKeluar" title="Keluar (kunci aplikasi)" aria-label="Keluar (kunci aplikasi)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Keluar</button>
-  <div class="nav-hint" aria-hidden="true">Pintasan keyboard: tekan <kbd>1</kbd>–<kbd>5</kbd> untuk pindah menu.</div>
+  <div class="nav-hint" aria-hidden="true">Pintasan keyboard: tekan <kbd>1</kbd>–<kbd>6</kbd> untuk pindah menu.</div>
 </nav>
 
 <!-- Kamera -->
@@ -1237,6 +1414,27 @@ html[data-tema="gelap"] .onb-fitur .ik{background:#1b2c3f;color:#6db6ff}
       <button type="button" id="vwReset">Pas layar</button>
       <button type="button" id="vwPlus" aria-label="Perbesar">+</button>
     </div>
+  </div>
+</div>
+
+<!-- Rincian kurs -->
+<div class="overlay dlg" id="ksDet">
+  <div class="kartu" role="dialog" aria-modal="true" aria-labelledby="ksDJudul">
+    <div class="ks-dkop">
+      <span class="ks-flag" id="ksDFlag"></span>
+      <div class="nm"><h3 id="ksDJudul">—</h3><small id="ksDNama"></small></div>
+      <button type="button" class="ib" id="ksDTutup" aria-label="Tutup rincian"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="ks-dbesar" id="ksDBesar">—</div>
+    <div class="ks-dsub" id="ksDSub"></div>
+    <div class="ks-cek" id="ksDCek"></div>
+    <div class="seg mini" id="ksDPeriode" style="margin-bottom:8px">
+      <button type="button" data-h="7">7 hari</button><button type="button" data-h="30" class="aktif">1 bulan</button><button type="button" data-h="90">3 bulan</button><button type="button" data-h="180">6 bulan</button><button type="button" data-h="365">1 tahun</button>
+    </div>
+    <div class="ks-grafik" id="ksDGrafik"><div class="ks-muat">Memuat grafik…</div></div>
+    <div class="ks-stat" id="ksDStat"></div>
+    <div class="ks-dua" id="ksDTabel"></div>
+    <div class="hint" id="ksDSumber"></div>
   </div>
 </div>
 
@@ -1376,7 +1574,7 @@ html[data-tema="gelap"] .onb-fitur .ik{background:#1b2c3f;color:#6db6ff}
   var BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
   var HARI = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
   var PRESET = [20000, 50000, 100000, 200000, 500000];   // pilihan dropdown nominal (ubah sesuai kebutuhan)
-  var VIEWS = ['beranda', 'transaksi', 'riwayat', 'laporan', 'pengaturan'];
+  var VIEWS = ['beranda', 'transaksi', 'riwayat', 'laporan', 'kurs', 'pengaturan'];
   // Kategori (nilai awal; pengaturan nota terbaru dari server ikut menimpa lewat getInit)
   var KAT_DEF = [
     { kat: 'pln', label: 'PLN', idLabel: 'No. PLN', folders: [''], perluNota: true },
@@ -1516,7 +1714,7 @@ html[data-tema="gelap"] .onb-fitur .ik{background:#1b2c3f;color:#6db6ff}
   /* ---------- laptop/desktop: pintasan keyboard 1–5 & angka ringkasan yang "naik" ---------- */
   (function efekDesktop() {
     try {
-      var urut = ['beranda', 'transaksi', 'riwayat', 'laporan', 'pengaturan'];
+      var urut = ['beranda', 'transaksi', 'riwayat', 'laporan', 'kurs', 'pengaturan'];
       urut.forEach(function (v, i) {                      // keycap kecil di tiap menu sidebar (disembunyikan CSS di HP)
         var b = $('nav-' + v);
         if (!b) return;
@@ -1532,7 +1730,7 @@ html[data-tema="gelap"] .onb-fitur .ik{background:#1b2c3f;color:#6db6ff}
         var t = e.target, tag = t && t.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
         if (document.querySelector('.overlay.tampil') || ($('login') && $('login').classList.contains('tampil'))) return;   // PIN memakai angka 0–9
-        var i = e.key.length === 1 ? '12345'.indexOf(e.key) : -1;
+        var i = e.key.length === 1 ? '123456'.indexOf(e.key) : -1;
         var b = i >= 0 ? $('nav-' + urut[i]) : null;
         if (b) { e.preventDefault(); b.click(); }
       });
@@ -1582,6 +1780,7 @@ html[data-tema="gelap"] .onb-fitur .ik{background:#1b2c3f;color:#6db6ff}
     if (nama === 'transaksi') terapkanKatUI();
     if (nama === 'riwayat') muatRiwayat();
     if (nama === 'laporan') muatLaporan();
+    if (typeof Kurs !== 'undefined' && Kurs) { if (nama === 'kurs') Kurs.buka(); else Kurs.jeda(); }
     if (nama === 'beranda' && S.siap) renderBeranda();
     if (nama === 'pengaturan' && S.siap) isiFormPengaturan();   // selalu tampilkan nilai tersimpan (buang isian yang belum disimpan)
   }
@@ -4136,6 +4335,582 @@ html[data-tema="gelap"] .onb-fitur .ik{background:#1b2c3f;color:#6db6ff}
     return (s && Date.now() < s.exp && x && x.tglIso === s.tglIso && x.nominal === s.nominal) ? ' baru' : '';
   }
 
+  /* ===================================================================
+     KURS DUNIA  (menu "Kurs")
+     Sumber data (semua langsung dari browser, tanpa kunci API & tanpa Code.gs):
+       1) open.er-api.com           : ±160 mata uang, kurs tengah, diperbarui sumbernya ±1x/hari
+       2) currency-api (fawazahmed0): ±200 mata uang + logam, dipakai verifikasi silang, perubahan harian, grafik
+       3) ECB via frankfurter.dev   : riwayat harian resmi untuk ±30 mata uang utama (grafik)
+       4) Binance (USDT, PAXG)      : USD/IDR, BTC, ETH, emas real-time (cadangan: CoinGecko)
+     Kurs bank/money changer (jual-beli) TIDAK sama dengan kurs tengah ini.
+     =================================================================== */
+  var Kurs = (function () {
+    var UTAMA = ['USD','EUR','GBP','JPY','SGD','MYR','AUD','CNY','SAR','AED','HKD','KRW','THB','INR','CHF','CAD','NZD','PHP','VND','TWD','BRL','TRY','ZAR','EGP','QAR','KWD','PKR','BDT'];
+    var ECB = 'AUD BGN BRL CAD CHF CNY CZK DKK EUR GBP HKD HUF IDR ILS INR ISK JPY KRW MXN MYR NOK NZD PHP PLN RON SEK SGD THB TRY USD ZAR'.split(' ');
+    var BUKAN_FIAT = ['XAU','XAG','XPT','XPD','XDR','XTS','XXX'];
+    var OZ_GRAM = 31.1034768;
+    var INT_FIAT = 300, INT_LIVE = 10;
+    var CHIPS = [['IDR','USD'],['USD','IDR'],['SAR','IDR'],['SGD','IDR'],['MYR','IDR'],['JPY','IDR'],['EUR','IDR'],['AUD','IDR']];
+
+    function ls(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    var fav0 = ['USD','EUR','SGD','SAR','JPY','MYR'];
+    try { var fj = JSON.parse(ls('ks_fav', 'null')); if (Array.isArray(fj)) fav0 = fj.filter(function (c) { return /^[A-Z]{3}$/.test(c); }); } catch (e) {}
+
+    var K = {
+      A: null, B: null, P: null, L: null, cekT: 0, liveT: 0, memuat: false, liveMuat: false, galat: '', galatSebagian: '', liveGalat: '',
+      otomatis: ls('ks_oto', '1') !== '0', filter: 'semua', cari: '', urut: ls('ks_urut', 'kode'), base: ls('ks_base', 'IDR'),
+      dari: ls('ks_dari', 'USD'), ke: ls('ks_ke', 'IDR'), fav: fav0, aktif: false, timer: 0, init: false, sigOpsi: '',
+      detail: '', detailBase: 'IDR', hari: 30, hf: {}, reqH: 0, hist: null, tilePrev: {}, idx: {}, cacheDimuat: false
+    };
+
+    /* ---------- util ---------- */
+    function jget(url, ms) {
+      var ac = window.AbortController ? new AbortController() : null;
+      var tm = setTimeout(function () { if (ac) ac.abort(); }, ms || 9000);
+      return fetch(url, { cache: 'no-store', signal: ac ? ac.signal : undefined }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).finally(function () { clearTimeout(tm); });
+    }
+    async function coba(urls, ms) {
+      var err = null;
+      for (var i = 0; i < urls.length; i++) { try { return await jget(urls[i], ms); } catch (e) { err = e; } }
+      throw err || new Error('gagal');
+    }
+    function fmt(n, min) {
+      if (n === null || n === undefined || !isFinite(n)) return '–';
+      var a = Math.abs(n), mx = a >= 1000 ? 2 : a >= 1 ? 4 : a >= 0.01 ? 6 : a >= 0.0001 ? 8 : 10;
+      return n.toLocaleString('id-ID', { minimumFractionDigits: Math.min(min || 0, mx), maximumFractionDigits: mx });
+    }
+    function fmtMata(n, c) {
+      if (c === 'IDR') return 'Rp' + fmt(n, Math.abs(n) >= 1 ? 2 : 0);
+      return fmt(n, Math.abs(n) >= 1 ? 2 : 0) + ' ' + c;
+    }
+    function fmtSumbu(v) { return Number(v.toPrecision(5)).toLocaleString('id-ID', { maximumFractionDigits: 10 }); }
+    function pill(p) {
+      if (p === null || p === undefined || !isFinite(p)) return '<span class="ks-d z">–</span>';
+      var c = Math.abs(p) < 0.005 ? 'z' : (p > 0 ? 'p' : 'n');
+      return '<span class="ks-d ' + c + '">' + (c === 'z' ? '' : (p > 0 ? '▲ ' : '▼ ')) +
+        Math.abs(p).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%</span>';
+    }
+    function ago(t) {
+      if (!t) return '–';
+      var s = Math.max(0, Math.round((Date.now() - t) / 1000));
+      if (s < 5) return 'baru saja';
+      if (s < 60) return s + ' dtk lalu';
+      if (s < 3600) return Math.floor(s / 60) + ' mnt lalu';
+      if (s < 86400) return Math.floor(s / 3600) + ' jam lalu';
+      return Math.floor(s / 86400) + ' hari lalu';
+    }
+    function jam(t) { return new Date(t).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }); }
+    function tglJam(t) { return new Date(t).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+    function tglPendek(iso) { return Number(iso.slice(8, 10)) + ' ' + BULAN[Number(iso.slice(5, 7)) - 1].slice(0, 3); }
+    function parseJml(s) {
+      s = String(s || '').trim().replace(/\s+/g, '');
+      if (!s) return NaN;
+      if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.');
+      else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+      var n = Number(s);
+      return isFinite(n) && n >= 0 ? n : NaN;
+    }
+
+    var DN = null, DR = null;
+    try { DN = new Intl.DisplayNames(['id'], { type: 'currency' }); } catch (e) {}
+    try { DR = new Intl.DisplayNames(['id'], { type: 'region' }); } catch (e) {}
+    function nama(c) { var n = ''; try { n = DN ? DN.of(c) : ''; } catch (e) {} return (n && n !== c) ? n : c; }
+    function negara(c) { if (c === 'EUR') return 'eu'; if (c.charAt(0) === 'X' || c === 'ANG') return ''; return c.slice(0, 2).toLowerCase(); }
+    function bendera(c) {
+      var n = negara(c);
+      return '<span class="ks-flag">' + esc(c.slice(0, 2)) +
+        (n ? '<img loading="lazy" alt="" src="https://flagcdn.com/w40/' + n + '.png" onerror="this.remove()">' : '') + '</span>';
+    }
+    function indeks(c) {
+      if (K.idx[c]) return K.idx[c];
+      var reg = ''; try { var n = negara(c); if (DR && n && n !== 'eu') reg = DR.of(n.toUpperCase()) || ''; else if (n === 'eu') reg = 'eropa uni eropa'; } catch (e) {}
+      return (K.idx[c] = (c + ' ' + nama(c) + ' ' + reg).toLowerCase());
+    }
+
+    /* ---------- data kurs ---------- */
+    function usd(c) { return (K.A && K.A.r[c]) || (K.B && K.B.r[c]) || 0; }       // jumlah mata uang c untuk 1 USD
+    function nilai(x, y) { var a = usd(x), b = usd(y); return (a > 0 && b > 0) ? b / a : 0; }   // harga 1 x dalam y
+    function ubah(x, y) {                                                          // % perubahan vs kemarin (sumber 2)
+      if (!K.B || !K.P) return null;
+      var bx = K.B.r[x], by = K.B.r[y], px = K.P.r[x], py = K.P.r[y];
+      if (!(bx > 0 && by > 0 && px > 0 && py > 0)) return null;
+      return ((by / bx) / (py / px) - 1) * 100;
+    }
+    function kodeFiat() {
+      var s = {};
+      if (K.A) Object.keys(K.A.r).forEach(function (c) { s[c] = 1; });
+      else if (K.B) {
+        var il = []; try { il = Intl.supportedValuesOf('currency'); } catch (e) {}
+        if (!il.length) il = UTAMA.concat(ECB, ['IDR']);
+        il.forEach(function (c) { if (K.B.r[c]) s[c] = 1; });
+      }
+      BUKAN_FIAT.forEach(function (c) { delete s[c]; });
+      return Object.keys(s);
+    }
+    function logamGram(kode) {
+      if (!K.B) return null;
+      var x = K.B.r[kode], idr = K.B.r.IDR;
+      return (x > 0 && idr > 0) ? (1 / x) * idr / OZ_GRAM : null;
+    }
+    function logamUbah(kode) {
+      if (!K.B || !K.P) return null;
+      var bx = K.B.r[kode], px = K.P.r[kode], bi = K.B.r.IDR, pi = K.P.r.IDR;
+      return (bx > 0 && px > 0 && bi > 0 && pi > 0) ? (((bi / bx) / (pi / px)) - 1) * 100 : null;
+    }
+
+    async function ambilA() {
+      var j = await coba(['https://open.er-api.com/v6/latest/USD'], 10000);
+      if (!j || j.result !== 'success' || !j.rates) throw new Error('data tidak valid');
+      var r = {};
+      Object.keys(j.rates).forEach(function (k) { var v = Number(j.rates[k]); if (v > 0 && isFinite(v)) r[k] = v; });
+      if (!r.USD) r.USD = 1;
+      return { r: r, t: (Number(j.time_last_update_unix) || 0) * 1000, next: (Number(j.time_next_update_unix) || 0) * 1000 };
+    }
+    function urlFaw(tgl) {
+      var v = tgl || 'latest';
+      return ['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@' + v + '/v1/currencies/usd.json',
+              tgl ? 'https://' + tgl + '.currency-api.pages.dev/v1/currencies/usd.json' : 'https://latest.currency-api.pages.dev/v1/currencies/usd.json'];
+    }
+    async function ambilB(tgl) {
+      var j = await coba(urlFaw(tgl), 10000);
+      if (!j || !j.usd) throw new Error('data tidak valid');
+      var r = {};
+      Object.keys(j.usd).forEach(function (k) {
+        var c = k.toUpperCase();
+        if (/^[A-Z]{3}$/.test(c)) { var v = Number(j.usd[k]); if (v > 0 && isFinite(v)) r[c] = v; }
+      });
+      if (!r.USD) r.USD = 1;
+      return { r: r, tgl: String(j.date || tgl || '') };
+    }
+    async function muatKemarin() {
+      if (!K.B || !/^\d{4}-\d{2}-\d{2}$/.test(K.B.tgl)) return;
+      var d = addDays(K.B.tgl, -1);
+      if (K.P && K.P.tgl === d) return;
+      try { var p = await ambilB(d); p.tgl = d; K.P = p; } catch (e) { /* tanpa data kemarin: kolom perubahan kosong */ }
+    }
+
+    function ringkas(o) {
+      if (!o) return null;
+      var keep = {}, r = {};
+      kodeFiat().concat(['XAU', 'XAG', 'XPT', 'XPD', 'BTC', 'ETH']).forEach(function (c) { keep[c] = 1; });
+      Object.keys(o.r).forEach(function (c) { if (keep[c]) r[c] = o.r[c]; });
+      return { r: r, tgl: o.tgl };
+    }
+    function simpanCache() {
+      try { localStorage.setItem('ks_cache', JSON.stringify({ A: K.A, B: ringkas(K.B), P: ringkas(K.P), cekT: K.cekT })); } catch (e) {}
+    }
+    function muatCache() {
+      if (K.cacheDimuat) return; K.cacheDimuat = true;
+      try {
+        var c = JSON.parse(ls('ks_cache', 'null'));
+        if (c && (c.A || c.B)) { K.A = c.A || null; K.B = c.B || null; K.P = c.P || null; K.cekT = c.cekT || 0; }
+      } catch (e) {}
+    }
+
+    async function muat() {
+      if (K.memuat) return;
+      K.memuat = true; putar(true);
+      var h = await Promise.allSettled([ambilA(), ambilB()]), g = [];
+      if (h[0].status === 'fulfilled') K.A = h[0].value; else g.push('open.er-api.com: ' + (h[0].reason && h[0].reason.message || 'gagal'));
+      if (h[1].status === 'fulfilled') { K.B = h[1].value; await muatKemarin(); } else g.push('currency-api: ' + (h[1].reason && h[1].reason.message || 'gagal'));
+      K.cekT = Date.now();
+      K.galat = (g.length === 2) ? g.join(' · ') : '';
+      K.galatSebagian = g.length === 1 ? g[0] : '';
+      if (g.length < 2) simpanCache();
+      K.memuat = false; putar(false);
+      renderSemua();
+    }
+
+    /* ---------- live: USD/IDR, kripto, emas ---------- */
+    async function ambilLive() {
+      var q = '/api/v3/ticker/24hr?symbols=' + encodeURIComponent('["BTCUSDT","ETHUSDT","USDTIDR","PAXGUSDT"]');
+      var j = null;
+      try { j = await coba(['https://data-api.binance.vision' + q, 'https://api.binance.com' + q], 7000); } catch (e) { j = null; }
+      if (Array.isArray(j) && j.length) {
+        var m = {}; j.forEach(function (x) { m[x.symbol] = x; });
+        var pU = m.USDTIDR ? Number(m.USDTIDR.lastPrice) : 0;
+        var kurs = pU > 0 ? pU : nilai('USD', 'IDR');
+        var L = { t: Date.now(), sumber: 'Binance' };
+        if (pU > 0) { L.usdidr = pU; L.usdidrChg = Number(m.USDTIDR.priceChangePercent); }
+        if (kurs > 0) {
+          if (m.BTCUSDT) { L.btc = Number(m.BTCUSDT.lastPrice) * kurs; L.btcChg = Number(m.BTCUSDT.priceChangePercent); }
+          if (m.ETHUSDT) { L.eth = Number(m.ETHUSDT.lastPrice) * kurs; L.ethChg = Number(m.ETHUSDT.priceChangePercent); }
+          if (m.PAXGUSDT) { L.emas = Number(m.PAXGUSDT.lastPrice) * kurs / OZ_GRAM; L.emasChg = Number(m.PAXGUSDT.priceChangePercent); }
+        }
+        if (L.usdidr || L.btc || L.emas) return L;
+      }
+      var c = await jget('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,tether,pax-gold&vs_currencies=idr&include_24hr_change=true', 9000);
+      var L2 = { t: Date.now(), sumber: 'CoinGecko' };
+      if (c.tether && c.tether.idr) { L2.usdidr = c.tether.idr; L2.usdidrChg = c.tether.idr_24h_change; }
+      if (c.bitcoin && c.bitcoin.idr) { L2.btc = c.bitcoin.idr; L2.btcChg = c.bitcoin.idr_24h_change; }
+      if (c.ethereum && c.ethereum.idr) { L2.eth = c.ethereum.idr; L2.ethChg = c.ethereum.idr_24h_change; }
+      if (c['pax-gold'] && c['pax-gold'].idr) { L2.emas = c['pax-gold'].idr / OZ_GRAM; L2.emasChg = c['pax-gold'].idr_24h_change; }
+      if (!(L2.usdidr || L2.btc || L2.emas)) throw new Error('data live kosong');
+      return L2;
+    }
+    async function muatLive() {
+      if (K.liveMuat) return;
+      K.liveMuat = true; K.liveT = Date.now();
+      try { K.L = await ambilLive(); K.liveGalat = ''; }
+      catch (e) { K.liveGalat = (e && e.message) || 'gagal'; }
+      K.liveMuat = false;
+      renderTiles(); renderWaktu();
+    }
+
+    /* ---------- render: status & live ---------- */
+    function putar(on) { var b = $('ksSegar'); if (b) b.classList.toggle('putar', !!on); }
+    function renderWaktu() {
+      var dot = $('ksDot'), sum = $('ksSumber'), w = $('ksWaktu');
+      if (!dot) return;
+      if (!K.A && !K.B) {
+        dot.className = 'ks-dot ' + (K.memuat ? '' : 'err');
+        sum.textContent = K.memuat ? 'Memuat kurs…' : 'Kurs belum tersedia';
+        w.textContent = K.galat || '';
+      } else {
+        var t = K.A ? K.A.t : (K.B && /^\d{4}-/.test(K.B.tgl) ? Date.parse(K.B.tgl + 'T00:00:00Z') : 0);
+        var basi = t && (Date.now() - t) > 36 * 3600e3;
+        dot.className = 'ks-dot ' + (K.galat ? 'err' : (basi || K.galatSebagian) ? 'basi' : 'ok');
+        sum.textContent = K.A && K.B ? '2 sumber · terverifikasi silang' : (K.A ? '1 sumber · open.er-api.com' : '1 sumber · currency-api (cadangan)');
+        var s = (K.A ? 'Diperbarui sumber: ' + tglJam(t) : 'Data tanggal ' + (K.B.tgl || '–')) + ' · dicek ' + ago(K.cekT);
+        if (K.otomatis && !K.memuat) { var sisa = Math.max(0, Math.round(INT_FIAT - (Date.now() - K.cekT) / 1000)); s += ' · cek lagi ' + Math.floor(sisa / 60) + ':' + ('0' + sisa % 60).slice(-2); }
+        if (K.galatSebagian) s += ' · ⚠ ' + K.galatSebagian;
+        if (K.galat) s += ' · ⚠ ' + K.galat;
+        if (basi) s += ' · data sumber sudah lebih dari 36 jam';
+        w.textContent = s;
+      }
+      var ld = $('ksLiveDot'), lw = $('ksLiveWaktu');
+      if (ld && lw) {
+        if (K.L) {
+          var segar = (Date.now() - K.L.t) < 60000;
+          ld.className = 'ks-dot ' + (K.liveGalat ? 'err' : segar ? 'ok' : 'basi');
+          lw.textContent = K.L.sumber + ' · ' + jam(K.L.t) + (K.liveGalat ? ' · gagal memperbarui' : '');
+        } else {
+          ld.className = 'ks-dot ' + (K.liveGalat ? 'err' : '');
+          lw.textContent = K.liveGalat ? 'Live tidak tersedia, memakai data harian' : 'menunggu data…';
+        }
+      }
+    }
+    function tile(id, label, nilaiTeks, nilaiNum, chg, tag, sub) {
+      var p = K.tilePrev[id], kls = '';
+      if (p !== undefined && nilaiNum !== null && p !== nilaiNum) kls = nilaiNum > p ? ' naik' : ' turun';
+      K.tilePrev[id] = nilaiNum;
+      return '<div class="ks-tile' + kls + '"><small>' + esc(label) + '</small><b>' + nilaiTeks + '</b>' +
+        '<div class="sub"><span><span class="tag' + (tag === 'LIVE' ? ' live' : '') + '">' + tag + '</span> ' + (sub || '') + '</span>' + pill(chg) + '</div></div>';
+    }
+    function renderTiles() {
+      var el = $('ksTiles'); if (!el) return;
+      var L = K.L || {}, h = '', tengah = nilai('USD', 'IDR');
+      if (L.usdidr) h += tile('usd', 'USD / IDR', 'Rp' + fmt(L.usdidr, 2), L.usdidr, L.usdidrChg, 'LIVE', tengah ? 'tengah ' + fmt(tengah, 0) : '');
+      else if (tengah) h += tile('usd', 'USD / IDR', 'Rp' + fmt(tengah, 2), tengah, ubah('USD', 'IDR'), 'HARIAN', '');
+      if (L.emas) h += tile('emas', 'Emas / gram (spot)', rp(L.emas), L.emas, L.emasChg, 'LIVE', '');
+      else if (logamGram('XAU')) h += tile('emas', 'Emas / gram (spot)', rp(logamGram('XAU')), logamGram('XAU'), logamUbah('XAU'), 'HARIAN', '');
+      if (L.btc) h += tile('btc', 'Bitcoin (BTC)', rp(L.btc), L.btc, L.btcChg, 'LIVE', '');
+      else if (K.B && K.B.r.BTC && K.B.r.IDR) { var bt = K.B.r.IDR / K.B.r.BTC; h += tile('btc', 'Bitcoin (BTC)', rp(bt), bt, logamUbah('BTC'), 'HARIAN', ''); }
+      if (L.eth) h += tile('eth', 'Ethereum (ETH)', rp(L.eth), L.eth, L.ethChg, 'LIVE', '');
+      else if (K.B && K.B.r.ETH && K.B.r.IDR) { var et = K.B.r.IDR / K.B.r.ETH; h += tile('eth', 'Ethereum (ETH)', rp(et), et, logamUbah('ETH'), 'HARIAN', ''); }
+      if (logamGram('XAG')) h += tile('perak', 'Perak / gram (spot)', 'Rp' + fmt(logamGram('XAG'), 0), logamGram('XAG'), logamUbah('XAG'), 'HARIAN', '');
+      var eur = nilai('EUR', 'IDR');
+      if (eur) h += tile('eur', 'EUR / IDR', 'Rp' + fmt(eur, 2), eur, ubah('EUR', 'IDR'), 'HARIAN', '');
+      el.innerHTML = h || '<div class="ks-muat" style="grid-column:1/-1">Menunggu data…</div>';
+    }
+
+    /* ---------- render: konverter ---------- */
+    function opsiSelect() {
+      var kodes = kodeFiat();
+      if (!kodes.length) return;
+      var sig = kodes.join(',');
+      if (sig !== K.sigOpsi) {
+        K.sigOpsi = sig;
+        var ut = ['IDR'].concat(UTAMA).filter(function (c, i, a) { return kodes.indexOf(c) >= 0 && a.indexOf(c) === i; });
+        var sisa = kodes.filter(function (c) { return ut.indexOf(c) < 0; }).sort();
+        var o = function (c) { return '<option value="' + c + '">' + esc(c + ' — ' + nama(c)) + '</option>'; };
+        var html = '<optgroup label="Utama">' + ut.map(o).join('') + '</optgroup><optgroup label="Semua mata uang (A–Z)">' + sisa.map(o).join('') + '</optgroup>';
+        ['ksDari', 'ksKe', 'ksBase'].forEach(function (id) { $(id).innerHTML = html; });
+      }
+      if (kodes.indexOf(K.dari) < 0) K.dari = 'USD';
+      if (kodes.indexOf(K.ke) < 0) K.ke = 'IDR';
+      if (kodes.indexOf(K.base) < 0) K.base = kodes.indexOf('IDR') >= 0 ? 'IDR' : 'USD';
+      $('ksDari').value = K.dari; $('ksKe').value = K.ke; $('ksBase').value = K.base;
+    }
+    function renderKonv() {
+      if (!$('ksJml')) return;
+      var a = parseJml($('ksJml').value), r = nilai(K.dari, K.ke);
+      var lab = $('ksHasilLabel'), has = $('ksHasil'), inv = $('ksInv'), fv = $('ksFavHasil');
+      if (!(r > 0)) { lab.textContent = 'Kurs belum tersedia'; has.textContent = '—'; inv.innerHTML = ''; fv.innerHTML = ''; return; }
+      if (isNaN(a)) { lab.textContent = 'Masukkan jumlah yang valid'; has.textContent = '—'; }
+      else { lab.textContent = fmtMata(a, K.dari) + ' (' + nama(K.dari) + ') ='; has.textContent = fmtMata(a * r, K.ke); }
+      inv.innerHTML = '<span>1 ' + esc(K.dari) + ' = ' + esc(fmtMata(r, K.ke)) + '</span><span>1 ' + esc(K.ke) + ' = ' + esc(fmtMata(1 / r, K.dari)) + '</span>';
+      var ch = $('ksChips');
+      ch.innerHTML = CHIPS.filter(function (p) { return usd(p[0]) && usd(p[1]); }).map(function (p) {
+        return '<button type="button" class="chip' + (p[0] === K.dari && p[1] === K.ke ? '' : ' mati') + '" data-p="' + p[0] + '-' + p[1] + '">' + p[0] + ' → ' + p[1] + '</button>';
+      }).join('');
+      var fh = '', jml = isNaN(a) ? 0 : a;
+      K.fav.forEach(function (c) {
+        if (c === K.dari) return;
+        var v = nilai(K.dari, c); if (!(v > 0)) return;
+        fh += '<div class="ks-favrow">' + bendera(c) + '<span class="n"><b>' + c + '</b> <small style="color:var(--abu)">' + esc(nama(c)) + '</small></span><b>' + esc(fmtMata(jml * v, c)) + '</b></div>';
+      });
+      fv.innerHTML = fh || '<div class="hint">Belum ada favorit. Tandai ★ pada daftar mata uang untuk menampilkannya di sini.</div>';
+    }
+
+    /* ---------- render: daftar ---------- */
+    function renderDaftar() {
+      var el = $('ksDaftar'); if (!el) return;
+      var kodes = kodeFiat();
+      if (!kodes.length) { el.innerHTML = '<div class="ks-muat">' + (K.memuat ? 'Memuat daftar kurs…' : 'Kurs belum tersedia. Periksa koneksi lalu tekan Segarkan.') + '</div>'; $('ksJmlInfo').textContent = ''; return; }
+      var q = K.cari.trim().toLowerCase(), arr = [];
+      kodes.forEach(function (c) {
+        if (c === K.base) return;
+        if (K.filter === 'utama' && UTAMA.indexOf(c) < 0) return;
+        if (K.filter === 'fav' && K.fav.indexOf(c) < 0) return;
+        if (q && indeks(c).indexOf(q) < 0) return;
+        var v = nilai(c, K.base); if (!(v > 0)) return;
+        arr.push({ c: c, v: v, d: ubah(c, K.base), n: nama(c) });
+      });
+      var nul = function (x) { return x === null || x === undefined || !isFinite(x); };
+      arr.sort(function (a, b) {
+        if (K.urut === 'nama') return a.n.localeCompare(b.n, 'id');
+        if (K.urut === 'tinggi') return b.v - a.v;
+        if (K.urut === 'rendah') return a.v - b.v;
+        if (K.urut === 'naik' || K.urut === 'turun') {
+          if (nul(a.d) && nul(b.d)) return a.c < b.c ? -1 : 1;
+          if (nul(a.d)) return 1; if (nul(b.d)) return -1;
+          return K.urut === 'naik' ? b.d - a.d : a.d - b.d;
+        }
+        return a.c < b.c ? -1 : a.c > b.c ? 1 : 0;
+      });
+      $('ksTotal').textContent = kodes.length + ' mata uang';
+      $('ksJmlInfo').textContent = 'Menampilkan ' + arr.length + ' · harga 1 satuan dalam ' + K.base + (K.B && K.P ? ' · perubahan vs kemarin' : '');
+      if (!arr.length) { el.innerHTML = '<div class="kosong">' + (K.filter === 'fav' && !q ? 'Belum ada favorit. Tekan ★ pada mata uang untuk menambahkan.' : 'Tidak ada mata uang yang cocok.') + '</div>'; return; }
+      var star = '<svg class="ic" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
+      el.innerHTML = arr.map(function (x) {
+        var f = K.fav.indexOf(x.c) >= 0;
+        return '<div class="ks-row" data-kode="' + x.c + '" role="button" tabindex="0">' + bendera(x.c) +
+          '<div class="nm"><b>' + x.c + '</b><small>' + esc(x.n) + '</small></div>' +
+          '<div class="nl"><b>' + esc(fmtMata(x.v, K.base)) + '</b>' + pill(x.d) + '</div>' +
+          '<button type="button" class="ks-bintang' + (f ? ' on' : '') + '" data-fav="' + x.c + '" aria-label="' + (f ? 'Hapus dari favorit ' : 'Tambah ke favorit ') + x.c + '" aria-pressed="' + f + '">' + star + '</button></div>';
+      }).join('');
+    }
+
+    function renderSemua() {
+      opsiSelect(); renderWaktu(); renderTiles(); renderKonv(); renderDaftar();
+      if (K.detail && $('ksDet').classList.contains('tampil')) renderDetailAtas();
+    }
+
+    /* ---------- detail + grafik ---------- */
+    function renderDetailAtas() {
+      var c = K.detail, b = K.detailBase, v = nilai(c, b);
+      $('ksDFlag').innerHTML = bendera(c).replace(/^<span class="ks-flag">|<\/span>$/g, '');
+      $('ksDJudul').textContent = c + ' / ' + b;
+      $('ksDNama').textContent = nama(c) + ' → ' + nama(b);
+      if (!(v > 0)) { $('ksDBesar').textContent = '—'; $('ksDSub').textContent = 'Kurs belum tersedia'; return; }
+      $('ksDBesar').textContent = '1 ' + c + ' = ' + fmtMata(v, b);
+      $('ksDSub').innerHTML = pill(ubah(c, b)) + '<span>vs kemarin</span><span>·</span><span>1 ' + esc(b) + ' = ' + esc(fmtMata(1 / v, c)) + '</span>';
+      var cek = $('ksDCek');
+      if (K.A && K.B && K.A.r[c] && K.A.r[b] && K.B.r[c] && K.B.r[b]) {
+        var a1 = K.A.r[b] / K.A.r[c], b1 = K.B.r[b] / K.B.r[c], sel = (b1 / a1 - 1) * 100, ok = Math.abs(sel) <= 0.5;
+        cek.innerHTML = '<span class="' + (ok ? 'ks-ok' : 'ks-warn') + '">' + (ok ? '✔' : '⚠') + '</span><div><b>Verifikasi silang: ' + (ok ? 'sesuai' : 'selisih cukup besar') + '</b><br>' +
+          'open.er-api.com <b>' + esc(fmt(a1, 2)) + '</b> · currency-api <b>' + esc(fmt(b1, 2)) + '</b> · selisih <b>' + Math.abs(sel).toLocaleString('id-ID', { maximumFractionDigits: 3 }) + '%</b>' +
+          (ok ? '' : '<br>Kedua sumber bisa berbeda waktu pembaruan. Untuk transaksi besar, cek kurs di bank/penyedia Anda.') + '</div>';
+      } else {
+        cek.innerHTML = '<span class="ks-warn">ℹ</span><div>Hanya satu sumber yang tersedia untuk pasangan ini, jadi belum bisa diverifikasi silang.</div>';
+      }
+      var angka = function (n) { return n.toLocaleString('id-ID'); };
+      var kiri = [1, 10, 100, 1000, 10000], kanan = b === 'IDR' ? [10000, 50000, 100000, 1000000, 10000000] : [1, 10, 100, 1000, 10000];
+      $('ksDTabel').innerHTML =
+        '<table class="ks-tabel"><thead><tr><th>' + esc(c) + '</th><th>= ' + esc(b) + '</th></tr></thead><tbody>' +
+        kiri.map(function (n) { return '<tr><td>' + angka(n) + '</td><td>' + esc(fmtMata(n * v, b)) + '</td></tr>'; }).join('') + '</tbody></table>' +
+        '<table class="ks-tabel"><thead><tr><th>' + esc(b) + '</th><th>= ' + esc(c) + '</th></tr></thead><tbody>' +
+        kanan.map(function (n) { return '<tr><td>' + (b === 'IDR' ? 'Rp' : '') + angka(n) + (b === 'IDR' ? '' : ' ' + esc(b)) + '</td><td>' + esc(fmtMata(n / v, c)) + '</td></tr>'; }).join('') + '</tbody></table>';
+    }
+    function bukaDetail(c) {
+      K.detail = c; K.detailBase = (c === K.base) ? (c === 'IDR' ? 'USD' : 'IDR') : K.base;
+      K.hari = Number(ls('ks_hari', '30')) || 30;
+      Array.prototype.forEach.call($('ksDPeriode').children, function (b) { b.classList.toggle('aktif', Number(b.getAttribute('data-h')) === K.hari); });
+      renderDetailAtas();
+      $('ksDet').classList.add('tampil');
+      muatGrafik();
+    }
+    function tutupDetail() { $('ksDet').classList.remove('tampil'); K.detail = ''; K.reqH++; }
+
+    async function historiSampel(x, y, hari) {
+      var N = hari <= 7 ? 8 : hari <= 30 ? 11 : 13, today = new Date().toISOString().slice(0, 10), tg = [];
+      for (var i = 0; i < N; i++) { var d = addDays(today, -Math.round(hari * (N - 1 - i) / (N - 1))); if (tg.indexOf(d) < 0) tg.push(d); }
+      if (Object.keys(K.hf).length > 80) K.hf = {};
+      var hs = await Promise.all(tg.map(async function (d) {
+        try {
+          var o;
+          if (d === today) { o = K.B ? { r: K.B.r, tgl: K.B.tgl || d } : await ambilB(); }
+          else { o = K.hf[d] || (K.hf[d] = await ambilB(d)); }
+          var a = o.r[x], b = o.r[y];
+          return (a > 0 && b > 0) ? { d: d, v: b / a } : null;
+        } catch (e) { return null; }
+      }));
+      var pts = hs.filter(Boolean);
+      if (pts.length < 2) throw new Error('Riwayat belum tersedia untuk pasangan ini.');
+      return { pts: pts, sumber: 'currency-api, sampel ' + pts.length + ' titik dalam ' + hari + ' hari' };
+    }
+    async function histori(x, y, hari) {
+      if (ECB.indexOf(x) >= 0 && ECB.indexOf(y) >= 0 && x !== y) {
+        try {
+          var q = addDays(new Date().toISOString().slice(0, 10), -hari) + '..?base=' + x + '&symbols=' + y;
+          var j = await coba(['https://api.frankfurter.dev/v1/' + q, 'https://api.frankfurter.app/' + q], 10000), pts = [];
+          Object.keys(j.rates || {}).sort().forEach(function (d) { var v = j.rates[d] && j.rates[d][y]; if (v > 0) pts.push({ d: d, v: v }); });
+          if (pts.length >= 2) return { pts: pts, sumber: 'Kurs referensi harian ECB via frankfurter.dev (hari kerja Eropa)' };
+        } catch (e) { /* lanjut ke sumber cadangan */ }
+      }
+      return historiSampel(x, y, hari);
+    }
+    async function muatGrafik() {
+      var id = ++K.reqH, c = K.detail, b = K.detailBase, box = $('ksDGrafik');
+      box.innerHTML = '<div class="ks-muat">Memuat grafik…</div>'; $('ksDStat').innerHTML = ''; $('ksDSumber').textContent = '';
+      try {
+        var h = await histori(c, b, K.hari);
+        if (id !== K.reqH) return;
+        gambarGrafik(h.pts, b);
+        $('ksDSumber').textContent = 'Sumber grafik: ' + h.sumber + '. Kurs tengah, bukan kurs jual/beli.';
+      } catch (e) {
+        if (id !== K.reqH) return;
+        box.innerHTML = '<div class="ks-muat">' + esc((e && e.message) || 'Grafik tidak dapat dimuat.') + '</div>';
+      }
+    }
+    function gambarGrafik(pts, b) {
+      var W = 640, H = 230, pl = 72, pr = 12, pt = 14, pb = 28, n = pts.length;
+      var vs = pts.map(function (p) { return p.v; }), mn = Math.min.apply(null, vs), mx = Math.max.apply(null, vs), lo = mn, hi = mx, rata = 0;
+      vs.forEach(function (v) { rata += v; }); rata /= n;
+      if (mx === mn) { mx = mn * 1.001; mn = mn * 0.999; }
+      var pad = (mx - mn) * 0.08; mn -= pad; mx += pad;
+      var X = function (i) { return pl + i * (W - pl - pr) / (n - 1); };
+      var Y = function (v) { return pt + (1 - (v - mn) / (mx - mn)) * (H - pt - pb); };
+      var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(p.v).toFixed(1); }).join(' ');
+      var area = d + ' L' + X(n - 1).toFixed(1) + ',' + (H - pb) + ' L' + X(0).toFixed(1) + ',' + (H - pb) + ' Z';
+      var naik = vs[n - 1] >= vs[0], w = naik ? 'var(--hijau)' : 'var(--merah)', g = '';
+      [0, 0.5, 1].forEach(function (f) {
+        var v = mn + (mx - mn) * f, y = Y(v);
+        g += '<line class="grid" x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '"/><text class="ket" x="' + (pl - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end">' + esc(fmtSumbu(v)) + '</text>';
+      });
+      var im = Math.floor((n - 1) / 2);
+      g += '<text class="ket" x="' + X(0) + '" y="' + (H - 8) + '" text-anchor="start">' + tglPendek(pts[0].d) + '</text>' +
+           '<text class="ket" x="' + X(im) + '" y="' + (H - 8) + '" text-anchor="middle">' + tglPendek(pts[im].d) + '</text>' +
+           '<text class="ket" x="' + X(n - 1) + '" y="' + (H - 8) + '" text-anchor="end">' + tglPendek(pts[n - 1].d) + '</text>';
+      var box = $('ksDGrafik');
+      box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Grafik kurs"><defs><linearGradient id="ksG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + w + '" stop-opacity=".28"/><stop offset="1" stop-color="' + w + '" stop-opacity="0"/></linearGradient></defs>' +
+        g + '<path d="' + area + '" fill="url(#ksG)"/><path d="' + d + '" fill="none" stroke="' + w + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>' +
+        '<line id="ksGL" y1="' + pt + '" y2="' + (H - pb) + '" stroke="var(--abu)" stroke-width="1" style="display:none"/><circle id="ksGC" r="5" fill="' + w + '" stroke="#fff" stroke-width="2" style="display:none"/></svg><div class="ks-tip" id="ksTip"></div>';
+      var svg = box.querySelector('svg'), tip = $('ksTip'), gl = $('ksGL'), gc = $('ksGC');
+      function geser(e) {
+        var r = svg.getBoundingClientRect(); if (!r.width) return;
+        var px = (e.clientX - r.left) / r.width * W, i = Math.round((px - pl) / (W - pl - pr) * (n - 1));
+        i = Math.max(0, Math.min(n - 1, i));
+        gl.setAttribute('x1', X(i)); gl.setAttribute('x2', X(i)); gl.style.display = '';
+        gc.setAttribute('cx', X(i)); gc.setAttribute('cy', Y(pts[i].v)); gc.style.display = '';
+        tip.innerHTML = '<b>' + esc(fmtMata(pts[i].v, b)) + '</b>' + esc(tglPanjang(pts[i].d));
+        tip.style.display = 'block';
+        var lx = X(i) / W * r.width; lx = Math.max(70, Math.min(r.width - 70, lx));
+        tip.style.left = lx + 'px';
+      }
+      function lepas() { gl.style.display = 'none'; gc.style.display = 'none'; tip.style.display = 'none'; }
+      box.onpointermove = geser; box.onpointerdown = geser; box.onpointerleave = lepas; box.onpointercancel = lepas;
+      var prs = (vs[n - 1] / vs[0] - 1) * 100;
+      $('ksDStat').innerHTML =
+        '<div><small>Terendah</small><b>' + esc(fmt(lo, 2)) + '</b></div><div><small>Tertinggi</small><b>' + esc(fmt(hi, 2)) + '</b></div>' +
+        '<div><small>Rata-rata</small><b>' + esc(fmt(rata, 2)) + '</b></div><div><small>Perubahan</small><b>' + pill(prs) + '</b></div>';
+    }
+
+    /* ---------- interaksi ---------- */
+    function simpanFav() { lsSet('ks_fav', JSON.stringify(K.fav)); }
+    function pasang() {
+      if (K.init) return; K.init = true;
+      $('ksSegar').onclick = function () { muat(); muatLive(); };
+      var oto = $('ksOto');
+      function gambarOto() { oto.textContent = 'Otomatis: ' + (K.otomatis ? 'nyala' : 'mati'); oto.classList.toggle('mati', !K.otomatis); oto.setAttribute('aria-pressed', String(K.otomatis)); }
+      gambarOto();
+      oto.onclick = function () { K.otomatis = !K.otomatis; lsSet('ks_oto', K.otomatis ? '1' : '0'); gambarOto(); renderWaktu(); };
+      $('ksJml').addEventListener('input', renderKonv);
+      $('ksDari').onchange = function () { K.dari = this.value; lsSet('ks_dari', K.dari); renderKonv(); };
+      $('ksKe').onchange = function () { K.ke = this.value; lsSet('ks_ke', K.ke); renderKonv(); };
+      $('ksTukar').onclick = function () { var t = K.dari; K.dari = K.ke; K.ke = t; lsSet('ks_dari', K.dari); lsSet('ks_ke', K.ke); $('ksDari').value = K.dari; $('ksKe').value = K.ke; renderKonv(); };
+      $('ksChips').onclick = function (e) {
+        var b = e.target.closest ? e.target.closest('[data-p]') : null; if (!b) return;
+        var p = b.getAttribute('data-p').split('-'); K.dari = p[0]; K.ke = p[1];
+        lsSet('ks_dari', K.dari); lsSet('ks_ke', K.ke); $('ksDari').value = K.dari; $('ksKe').value = K.ke; renderKonv();
+      };
+      $('ksReset').onclick = function () {
+        K.dari = 'USD'; K.ke = 'IDR'; K.base = 'IDR'; K.urut = 'kode'; K.filter = 'semua'; K.cari = '';
+        lsSet('ks_dari', 'USD'); lsSet('ks_ke', 'IDR'); lsSet('ks_base', 'IDR'); lsSet('ks_urut', 'kode');
+        $('ksJml').value = '1'; $('ksCari').value = ''; $('ksUrut').value = 'kode';
+        Array.prototype.forEach.call($('ksFilter').children, function (b) { b.classList.toggle('aktif', b.getAttribute('data-f') === 'semua'); });
+        opsiSelect(); renderKonv(); renderDaftar();
+      };
+      var tCari = 0;
+      $('ksCari').addEventListener('input', function () { var v = this.value; clearTimeout(tCari); tCari = setTimeout(function () { K.cari = v; renderDaftar(); }, 120); });
+      $('ksFilter').onclick = function (e) {
+        var b = e.target.closest ? e.target.closest('[data-f]') : null; if (!b) return;
+        K.filter = b.getAttribute('data-f');
+        Array.prototype.forEach.call(this.children, function (x) { x.classList.toggle('aktif', x === b); });
+        renderDaftar();
+      };
+      $('ksBase').onchange = function () { K.base = this.value; lsSet('ks_base', K.base); renderDaftar(); };
+      $('ksUrut').value = K.urut;
+      $('ksUrut').onchange = function () { K.urut = this.value; lsSet('ks_urut', K.urut); renderDaftar(); };
+      var dl = $('ksDaftar');
+      dl.addEventListener('click', function (e) {
+        var f = e.target.closest ? e.target.closest('[data-fav]') : null;
+        if (f) {
+          var c = f.getAttribute('data-fav'), i = K.fav.indexOf(c);
+          if (i >= 0) K.fav.splice(i, 1); else K.fav.push(c);
+          simpanFav(); renderDaftar(); renderKonv(); return;
+        }
+        var r = e.target.closest ? e.target.closest('[data-kode]') : null;
+        if (r) bukaDetail(r.getAttribute('data-kode'));
+      });
+      dl.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var r = e.target.getAttribute && e.target.getAttribute('data-kode');
+        if (r) { e.preventDefault(); bukaDetail(r); }
+      });
+      $('ksDTutup').onclick = tutupDetail;
+      $('ksDet').addEventListener('click', function (e) { if (e.target === this) tutupDetail(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('ksDet').classList.contains('tampil')) tutupDetail(); });
+      $('ksDPeriode').onclick = function (e) {
+        var b = e.target.closest ? e.target.closest('[data-h]') : null; if (!b) return;
+        K.hari = Number(b.getAttribute('data-h')); lsSet('ks_hari', String(K.hari));
+        Array.prototype.forEach.call(this.children, function (x) { x.classList.toggle('aktif', x === b); });
+        muatGrafik();
+      };
+      document.addEventListener('visibilitychange', function () { if (K.aktif && !document.hidden) tik(); });
+      window.addEventListener('online', function () { if (K.aktif) { muat(); muatLive(); } });
+    }
+    function tik() {
+      if (document.hidden || !K.aktif) return;
+      renderWaktu();
+      if (!K.otomatis) return;
+      var now = Date.now();
+      if (!K.memuat && now - K.cekT >= INT_FIAT * 1000) muat();
+      if (!K.liveMuat && now - K.liveT >= INT_LIVE * 1000) muatLive();
+    }
+    function buka() {
+      try {
+        pasang();
+        K.aktif = true;
+        muatCache();
+        renderSemua();
+        clearInterval(K.timer); K.timer = setInterval(tik, 1000);
+        if (!K.memuat && (Date.now() - K.cekT) >= INT_FIAT * 1000) muat();
+        if (!K.liveMuat && (Date.now() - K.liveT) >= INT_LIVE * 1000) muatLive();
+      } catch (e) {
+        var s = $('ksSumber'); if (s) s.textContent = 'Menu Kurs gagal dimuat: ' + ((e && e.message) || e);
+      }
+    }
+    function jeda() { K.aktif = false; clearInterval(K.timer); K.timer = 0; }
+    return { buka: buka, jeda: jeda };
+  })();
+
+  if (S.view === 'kurs') Kurs.buka();   // halaman dibuka langsung di #kurs
   boot();
 })();
 </script>
