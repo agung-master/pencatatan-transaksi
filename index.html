@@ -639,8 +639,8 @@ html:not(.kunci) .nav{animation:navMasuk .5s .1s cubic-bezier(.2,.8,.2,1) backwa
   /* tombol Keluar di sidebar: tersedia di semua menu (tombol lama di hero disembunyikan di laptop) */
   #btnKeluar{display:none!important}
   .nav button.nav-keluar{display:flex;margin-bottom:12px;color:rgba(255,190,190,.9)}
-  .nav-keluar:not(.hide){margin-top:auto}
-  .nav-keluar:not(.hide)+.nav-hint{margin-top:0}
+  .nav-keluar{margin-top:auto}
+  .nav-keluar+.nav-hint{margin-top:0}
   @media (hover:hover){.nav button.nav-keluar:hover{background:rgba(239,107,107,.18);color:#ffc4c4}}
 
   /* ----- kartu: sedikit lebih lega, tepi halus ----- */
@@ -1028,6 +1028,15 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
 }
 @media screen and (min-width:1100px) and (min-height:760px){#v-kurs>#ksKonv{position:sticky;top:20px}}
 @media print{#v-kurs,#ksDet{display:none!important}}
+/* grafik aset (klik kartu Harga langsung) */
+.ks-tile[data-aset]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ks-tile[data-aset]:focus-visible{outline:2px solid var(--biru);outline-offset:2px}
+@media (hover:hover){.ks-tile[data-aset]:hover{box-shadow:inset 0 0 0 1px var(--biru)}}
+#ksAs .kartu{max-width:640px;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain}
+#asPeriode{flex-wrap:wrap;margin-bottom:8px}
+#asPeriode button{flex:1 1 auto;padding:6px 8px}
+@media print{#ksAs{display:none!important}}
+
 @media (prefers-reduced-motion:reduce){.ks-dot.ok,.ks-tile.naik,.ks-tile.turun,.ks-tombol .putar .ic{animation:none}}
 .ks-chips .chip.mati{background:var(--chip);color:var(--abu)}
 </style>
@@ -1042,7 +1051,7 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
       <div class="judul">
         <span class="bolt" id="heroIkon"><svg class="ikk k-pln" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
         <div><h1 id="heroJudul">Catat Token PLN</h1><small id="tglHariIni">Pembelian token &amp; arsip nota</small></div>
-        <button type="button" class="keluar hide" id="btnKeluar" title="Keluar" aria-label="Keluar (kunci aplikasi)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button>
+        <button type="button" class="keluar" id="btnKeluar" title="Keluar" aria-label="Keluar (kunci aplikasi)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button>
       </div>
       <div class="total-all">
         <small id="sAllLabel">Total keseluruhan (sejak awal)</small>
@@ -1286,7 +1295,7 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
     <div class="kartu" id="ksLive">
       <div class="ks-live-kop"><h3><span class="ks-dot" id="ksLiveDot"></span>Harga langsung</h3><small id="ksLiveWaktu">menunggu data…</small></div>
       <div class="ks-tiles" id="ksTiles"></div>
-      <div class="hint" id="ksLiveKet">Harga emas, Bitcoin, dan Ethereum bergerak langsung (diperbarui tiap beberapa detik). Dolar, euro, dan perak diperbarui sekali sehari. Panah menunjukkan perubahan dibanding kemarin.</div>
+      <div class="hint" id="ksLiveKet">Harga emas, Bitcoin, dan Ethereum bergerak langsung (diperbarui tiap beberapa detik). Dolar, euro, dan perak diperbarui sekali sehari. Panah menunjukkan perubahan dibanding kemarin. <b>Ketuk kartu untuk melihat grafik perubahan harga.</b></div>
     </div>
 
     <div class="kartu" id="ksKonv">
@@ -1376,7 +1385,7 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
   <button type="button" id="nav-laporan" data-go="laporan"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Laporan</button>
   <button type="button" id="nav-kurs" data-go="kurs"><svg class="ic" viewBox="0 0 24 24"><path d="M3 8h13"/><path d="m12.5 4.5 3.5 3.5-3.5 3.5"/><path d="M21 16H8"/><path d="m11.5 12.5-3.5 3.5 3.5 3.5"/></svg>Kurs</button>
   <button type="button" id="nav-pengaturan" data-go="pengaturan"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Atur</button>
-  <button type="button" class="nav-keluar hide" id="navKeluar" title="Keluar (kunci aplikasi)" aria-label="Keluar (kunci aplikasi)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Keluar</button>
+  <button type="button" class="nav-keluar" id="navKeluar" title="Keluar (kunci aplikasi)" aria-label="Keluar (kunci aplikasi)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Keluar</button>
   <div class="nav-hint" aria-hidden="true">Pintasan keyboard: tekan <kbd>1</kbd>–<kbd>6</kbd> untuk pindah menu.</div>
 </nav>
 
@@ -1437,6 +1446,22 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
     <div class="ks-stat" id="ksDStat"></div>
     <div class="ks-dua" id="ksDTabel"></div>
     <div class="hint" id="ksDSumber"></div>
+  </div>
+</div>
+
+<!-- Grafik aset (kartu Harga langsung) -->
+<div class="overlay dlg" id="ksAs">
+  <div class="kartu" role="dialog" aria-modal="true" aria-labelledby="asJudul">
+    <div class="ks-dkop">
+      <div class="nm"><h3 id="asJudul">—</h3><small id="asNama"></small></div>
+      <button type="button" class="ib" id="asTutup" aria-label="Tutup grafik"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="ks-dbesar" id="asBesar">—</div>
+    <div class="ks-dsub" id="asSub"></div>
+    <div class="seg mini" id="asPeriode"></div>
+    <div class="ks-grafik" id="asGrafik"><div class="ks-muat">Memuat grafik…</div></div>
+    <div class="ks-stat" id="asStat"></div>
+    <div class="hint" id="asSumber"></div>
   </div>
 </div>
 
@@ -3334,6 +3359,9 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
   function tampilPin(m) { Login.tampil(m); }
   // Keluar: hapus PIN dari sesi lalu muat ulang, sehingga semua data di layar ikut terhapus.
   function keluarSekarang() {
+    var adaPin = !!PIN;
+    try { adaPin = adaPin || localStorage.getItem('pln_perlu_pin') === '1'; } catch (x) {}
+    if (!adaPin) { toast('PIN belum diatur, jadi tidak ada yang dikunci. Atur PIN di menu Atur agar tombol Keluar berfungsi.'); return; }
     try { sessionStorage.removeItem('pln_pin'); } catch (x) {}
     location.reload();
   }
@@ -3390,8 +3418,6 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
     try {
       var s = await run('statusAwal');
       try { localStorage.setItem('pln_perlu_pin', s.perluPin ? '1' : '0'); } catch (x) {}
-      $('btnKeluar').classList.toggle('hide', !s.perluPin);
-      $('navKeluar').classList.toggle('hide', !s.perluPin);
       idleAktif = !!s.perluPin; catatAktif();
       Login.panjang(s.perluPin ? s.pinPanjang : 0);   // bulatan di layar login = jumlah angka PIN
       if (s.perluPin && !PIN) { tampilPin(''); return; }
@@ -4603,7 +4629,7 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
       var p = K.tilePrev[id], kls = '';
       if (p !== undefined && nilaiNum !== null && p !== nilaiNum) kls = nilaiNum > p ? ' naik' : ' turun';
       K.tilePrev[id] = nilaiNum;
-      return '<div class="ks-tile' + kls + '"><small>' + esc(label) + '</small><b>' + nilaiTeks + '</b>' +
+      return '<div class="ks-tile' + kls + '" data-aset="' + id + '" role="button" tabindex="0" aria-label="Lihat grafik ' + esc(label) + '"><small>' + esc(label) + '</small><b>' + nilaiTeks + '</b>' +
         '<div class="sub"><span><span class="tag' + (tag === 'LANGSUNG' ? ' live' : '') + '">' + tag + '</span> ' + (sub || '') + '</span>' + pill(chg) + '</div></div>';
     }
     function renderTiles() {
@@ -4825,6 +4851,172 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
         '<div><small>Rata-rata</small><b>' + esc(fmt(rata, 2)) + '</b></div><div><small>Perubahan</small><b>' + pill(prs) + '</b></div>';
     }
 
+    /* ---------- grafik aset (klik kartu Harga langsung) ---------- */
+    var ASET = {
+      usd:   { nama: 'Dolar AS (1 USD)', jenis: 'fiat', x: 'USD' },
+      eur:   { nama: 'Euro (1 EUR)', jenis: 'fiat', x: 'EUR' },
+      emas:  { nama: 'Emas per gram', jenis: 'kripto', sym: 'PAXGUSDT', cg: 'pax-gold', gram: true },
+      btc:   { nama: 'Bitcoin', jenis: 'kripto', sym: 'BTCUSDT', cg: 'bitcoin' },
+      eth:   { nama: 'Ethereum', jenis: 'kripto', sym: 'ETHUSDT', cg: 'ethereum' },
+      perak: { nama: 'Perak per gram', jenis: 'logam', x: 'XAG' }
+    };
+    var PERIODE = [
+      { k: 'h1',  label: '1 Hari',   hari: 1,    iv: '15m', lim: 96 },
+      { k: 'm1',  label: '1 Minggu', hari: 7,    iv: '1h',  lim: 168 },
+      { k: 'b1',  label: '1 Bulan',  hari: 30,   iv: '4h',  lim: 180 },
+      { k: 'b3',  label: '3 Bulan',  hari: 90,   iv: '1d',  lim: 90 },
+      { k: 'b6',  label: '6 Bulan',  hari: 180,  iv: '1d',  lim: 180 },
+      { k: 't1',  label: '1 Tahun',  hari: 365,  iv: '1d',  lim: 365 },
+      { k: 't5',  label: '5 Tahun',  hari: 1825, iv: '1w',  lim: 261 },
+      { k: 'mx',  label: 'Maks',     hari: 9000, iv: '1M',  lim: 1000 }
+    ];
+    K.as = { id: '', per: ls('ks_as_per', 'b1'), req: 0, cache: {} };
+
+    function nilaiAs(id, v) { return (id === 'usd' || id === 'eur') ? 'Rp' + fmt(v, 2) : rp(v); }
+    function binKlines(sym, p) {
+      var q = '/api/v3/klines?symbol=' + sym + '&interval=' + p.iv + '&limit=' + p.lim;
+      return coba(['https://data-api.binance.vision' + q, 'https://api.binance.com' + q], 9000).then(function (j) {
+        if (!Array.isArray(j)) return [];
+        return j.map(function (x) { return { t: Number(x[0]), v: Number(x[4]) }; }).filter(function (x) { return x.v > 0; });
+      });
+    }
+    async function riwayatKripto(a, p) {
+      try {
+        var hs = await Promise.all([binKlines(a.sym, p), binKlines('USDTIDR', p).catch(function () { return []; })]);
+        var pts = hs[0], idr = hs[1], tetap = nilai('USD', 'IDR'), note = 'Binance (USDT × kurs USDT/IDR Binance)';
+        if (pts.length < 2) throw new Error('kosong');
+        if (idr.length >= 2) {
+          var awal = idr[0].t, j = 0, out = [];
+          pts.forEach(function (x) {
+            if (x.t < awal) return;                                  // belum ada kurs IDR pada masa itu: lewati, jangan mengarang
+            while (j + 1 < idr.length && idr[j + 1].t <= x.t) j++;
+            out.push({ t: x.t, v: x.v * idr[j].v });
+          });
+          if (out.length >= 2) pts = out; else if (tetap > 0) { pts = pts.map(function (x) { return { t: x.t, v: x.v * tetap }; }); note = 'Binance (USDT × kurs USD/IDR hari ini)'; }
+          else throw new Error('kurs IDR kosong');
+        } else if (tetap > 0) { pts = pts.map(function (x) { return { t: x.t, v: x.v * tetap }; }); note = 'Binance (USDT × kurs USD/IDR hari ini)'; }
+        else throw new Error('kurs IDR kosong');
+        if (a.gram) pts = pts.map(function (x) { return { t: x.t, v: x.v / OZ_GRAM }; });
+        return { pts: pts, sumber: note };
+      } catch (e) {
+        if (p.hari > 365) throw new Error('Riwayat selama itu belum bisa dimuat dari sumber utama. Coba periode lebih pendek.');
+        var j = await jget('https://api.coingecko.com/api/v3/coins/' + a.cg + '/market_chart?vs_currency=idr&days=' + p.hari, 10000);
+        var pc = (j.prices || []).map(function (x) { return { t: Number(x[0]), v: Number(x[1]) / (a.gram ? OZ_GRAM : 1) }; }).filter(function (x) { return x.v > 0; });
+        if (pc.length < 2) throw new Error('Riwayat belum tersedia.');
+        return { pts: pc, sumber: 'CoinGecko (cadangan)' };
+      }
+    }
+    async function riwayatFiat(a, p) {
+      var hari = Math.max(p.hari, 7);                                  // kurs fiat hanya harian: 1 Hari ditampilkan 7 hari
+      var h = await histori(a.x, 'IDR', hari);
+      var pts = h.pts.map(function (x) { return { t: Date.parse(x.d + 'T12:00:00Z'), v: x.v }; });
+      return { pts: pts, sumber: h.sumber, catatan: p.hari < 7 ? 'Kurs dolar & euro hanya berubah per hari, jadi 1 Hari ditampilkan sebagai 7 hari terakhir.' : '' };
+    }
+    async function riwayatLogam(a, p) {
+      var today = new Date().toISOString().slice(0, 10), awalData = '2024-03-04';
+      var hari = Math.max(p.hari, 7), mulai = addDays(today, -hari);
+      if (mulai < awalData) mulai = awalData;
+      var span = Math.round((Date.parse(today) - Date.parse(mulai)) / 864e5), N = Math.min(24, Math.max(2, span + 1)), tg = [];
+      for (var i = 0; i < N; i++) { var d = addDays(today, -Math.round(span * (N - 1 - i) / (N - 1))); if (tg.indexOf(d) < 0) tg.push(d); }
+      if (Object.keys(K.hf).length > 120) K.hf = {};
+      var hs = await Promise.all(tg.map(async function (d) {
+        try {
+          var o = (d === today && K.B) ? { r: K.B.r } : (K.hf[d] || (K.hf[d] = await ambilB(d)));
+          var xg = o.r[a.x], idr = o.r.IDR;
+          return (xg > 0 && idr > 0) ? { t: Date.parse(d + 'T12:00:00Z'), v: (idr / xg) / OZ_GRAM } : null;
+        } catch (e) { return null; }
+      }));
+      var pts = hs.filter(Boolean);
+      if (pts.length < 2) throw new Error('Riwayat perak belum tersedia.');
+      var cat = [];
+      if (p.hari < 7) cat.push('Harga perak hanya berubah per hari, jadi 1 Hari ditampilkan sebagai 7 hari terakhir.');
+      if (p.hari > span + 1) cat.push('Riwayat perak dari sumber ini baru ada sejak Maret 2024.');
+      return { pts: pts, sumber: 'currency-api, sampel ' + pts.length + ' titik', catatan: cat.join(' ') };
+    }
+    async function muatGrafikAs() {
+      var S2 = K.as, id = ++S2.req, a = ASET[S2.id];
+      if (!a) return;
+      var p = PERIODE.filter(function (x) { return x.k === S2.per; })[0] || PERIODE[2], kunci = S2.id + '|' + p.k, box = $('asGrafik');
+      var c = S2.cache[kunci];
+      if (c && Date.now() - c.t < 60000) { tampilGrafikAs(c.h, p); return; }
+      box.innerHTML = '<div class="ks-muat">Memuat grafik…</div>'; $('asStat').innerHTML = ''; $('asSumber').textContent = '';
+      try {
+        var h = a.jenis === 'fiat' ? await riwayatFiat(a, p) : a.jenis === 'logam' ? await riwayatLogam(a, p) : await riwayatKripto(a, p);
+        if (id !== S2.req) return;
+        S2.cache[kunci] = { t: Date.now(), h: h };
+        tampilGrafikAs(h, p);
+      } catch (e) {
+        if (id !== S2.req) return;
+        box.innerHTML = '<div class="ks-muat">' + esc((e && e.message && e.message !== 'kosong') ? e.message : 'Grafik tidak dapat dimuat. Periksa koneksi lalu coba lagi.') + '</div>';
+      }
+    }
+    function labelWaktu(t, span) {
+      var d = new Date(t);
+      if (span <= 2 * 864e5) return d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      if (span <= 400 * 864e5) return d.getDate() + ' ' + BULAN[d.getMonth()].slice(0, 3);
+      return BULAN[d.getMonth()].slice(0, 3) + ' ' + String(d.getFullYear()).slice(2);
+    }
+    function tampilGrafikAs(h, p) {
+      var pts = h.pts, n = pts.length, id = K.as.id;
+      var W = 640, H = 230, pl = 72, pr = 12, pt = 14, pb = 28;
+      var vs = pts.map(function (q) { return q.v; }), mn = Math.min.apply(null, vs), mx = Math.max.apply(null, vs), lo = mn, hi = mx, rata = 0;
+      vs.forEach(function (v) { rata += v; }); rata /= n;
+      if (mx === mn) { mx = mn * 1.001; mn = mn * 0.999; }
+      var pad = (mx - mn) * 0.08; mn -= pad; mx += pad;
+      var t0 = pts[0].t, t1 = pts[n - 1].t, span = Math.max(1, t1 - t0);
+      var X = function (i) { return pl + (pts[i].t - t0) / span * (W - pl - pr); };
+      var Y = function (v) { return pt + (1 - (v - mn) / (mx - mn)) * (H - pt - pb); };
+      var d = pts.map(function (q, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(q.v).toFixed(1); }).join(' ');
+      var area = d + ' L' + X(n - 1).toFixed(1) + ',' + (H - pb) + ' L' + X(0).toFixed(1) + ',' + (H - pb) + ' Z';
+      var naik = vs[n - 1] >= vs[0], w = naik ? 'var(--hijau)' : 'var(--merah)', g = '';
+      [0, 0.5, 1].forEach(function (f) {
+        var v = mn + (mx - mn) * f, y = Y(v);
+        g += '<line class="grid" x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '"/><text class="ket" x="' + (pl - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end">' + esc(fmtSumbu(v)) + '</text>';
+      });
+      [0, 0.25, 0.5, 0.75, 1].forEach(function (f, k) {
+        var tt = t0 + span * f, x = pl + f * (W - pl - pr);
+        g += '<text class="ket" x="' + x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + (k === 0 ? 'start' : k === 4 ? 'end' : 'middle') + '">' + esc(labelWaktu(tt, span)) + '</text>';
+      });
+      var box = $('asGrafik');
+      box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Grafik harga"><defs><linearGradient id="asG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + w + '" stop-opacity=".28"/><stop offset="1" stop-color="' + w + '" stop-opacity="0"/></linearGradient></defs>' +
+        g + '<path d="' + area + '" fill="url(#asG)"/><path d="' + d + '" fill="none" stroke="' + w + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>' +
+        '<line id="asGL" y1="' + pt + '" y2="' + (H - pb) + '" stroke="var(--abu)" stroke-width="1" style="display:none"/><circle id="asGC" r="5" fill="' + w + '" stroke="#fff" stroke-width="2" style="display:none"/></svg><div class="ks-tip" id="asTip"></div>';
+      var svg = box.querySelector('svg'), tip = $('asTip'), gl = $('asGL'), gc = $('asGC');
+      function geser(e) {
+        var r = svg.getBoundingClientRect(); if (!r.width) return;
+        var px = (e.clientX - r.left) / r.width * W, tt = t0 + (px - pl) / (W - pl - pr) * span, i = 0, best = Infinity;
+        for (var k = 0; k < n; k++) { var df = Math.abs(pts[k].t - tt); if (df < best) { best = df; i = k; } }
+        gl.setAttribute('x1', X(i)); gl.setAttribute('x2', X(i)); gl.style.display = '';
+        gc.setAttribute('cx', X(i)); gc.setAttribute('cy', Y(pts[i].v)); gc.style.display = '';
+        var wkt = p.hari <= 30 ? tglJam(pts[i].t) : tglPanjang(new Date(pts[i].t).toISOString().slice(0, 10));
+        tip.innerHTML = '<b>' + esc(nilaiAs(id, pts[i].v)) + '</b>' + esc(wkt);
+        tip.style.display = 'block';
+        var lx = X(i) / W * r.width; lx = Math.max(70, Math.min(r.width - 70, lx));
+        tip.style.left = lx + 'px';
+      }
+      function lepas() { gl.style.display = 'none'; gc.style.display = 'none'; tip.style.display = 'none'; }
+      box.onpointermove = geser; box.onpointerdown = geser; box.onpointerleave = lepas; box.onpointercancel = lepas;
+      var prs = (vs[n - 1] / vs[0] - 1) * 100;
+      $('asBesar').textContent = nilaiAs(id, vs[n - 1]);
+      $('asSub').innerHTML = pill(prs) + '<span>dalam ' + esc(p.label.toLowerCase()) + '</span>';
+      $('asStat').innerHTML =
+        '<div><small>Terendah</small><b>' + esc(nilaiAs(id, lo)) + '</b></div><div><small>Tertinggi</small><b>' + esc(nilaiAs(id, hi)) + '</b></div>' +
+        '<div><small>Rata-rata</small><b>' + esc(nilaiAs(id, rata)) + '</b></div><div><small>Perubahan</small><b>' + pill(prs) + '</b></div>';
+      $('asSumber').textContent = 'Sumber: ' + h.sumber + '. ' + (h.catatan ? h.catatan + ' ' : '') + 'Kurs tengah, bukan kurs jual/beli.';
+    }
+    function bukaGrafikAs(id) {
+      if (!ASET[id]) return;
+      K.as.id = id;
+      if (!PERIODE.some(function (x) { return x.k === K.as.per; })) K.as.per = 'b1';
+      $('asJudul').textContent = ASET[id].nama;
+      $('asNama').textContent = 'Perubahan harga dari waktu ke waktu (dalam Rupiah)';
+      $('asBesar').textContent = '—'; $('asSub').innerHTML = '';
+      $('asPeriode').innerHTML = PERIODE.map(function (x) { return '<button type="button" data-per="' + x.k + '"' + (x.k === K.as.per ? ' class="aktif"' : '') + '>' + x.label + '</button>'; }).join('');
+      $('ksAs').classList.add('tampil');
+      muatGrafikAs();
+    }
+    function tutupGrafikAs() { $('ksAs').classList.remove('tampil'); K.as.id = ''; K.as.req++; }
+
     /* ---------- interaksi ---------- */
     function simpanFav() { lsSet('ks_fav', JSON.stringify(K.fav)); }
     function pasang() {
@@ -4877,6 +5069,22 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
         var r = e.target.getAttribute && e.target.getAttribute('data-kode');
         if (r) { e.preventDefault(); bukaDetail(r); }
       });
+      $('ksTiles').addEventListener('click', function (e) {
+        var t = e.target.closest ? e.target.closest('[data-aset]') : null; if (t) bukaGrafikAs(t.getAttribute('data-aset'));
+      });
+      $('ksTiles').addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var t = e.target.closest ? e.target.closest('[data-aset]') : null; if (t) { e.preventDefault(); bukaGrafikAs(t.getAttribute('data-aset')); }
+      });
+      $('asTutup').onclick = tutupGrafikAs;
+      $('ksAs').addEventListener('click', function (e) { if (e.target === this) tutupGrafikAs(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('ksAs').classList.contains('tampil')) tutupGrafikAs(); });
+      $('asPeriode').onclick = function (e) {
+        var b = e.target.closest ? e.target.closest('[data-per]') : null; if (!b) return;
+        K.as.per = b.getAttribute('data-per'); lsSet('ks_as_per', K.as.per);
+        Array.prototype.forEach.call(this.children, function (x) { x.classList.toggle('aktif', x === b); });
+        muatGrafikAs();
+      };
       $('ksDTutup').onclick = tutupDetail;
       $('ksDet').addEventListener('click', function (e) { if (e.target === this) tutupDetail(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('ksDet').classList.contains('tampil')) tutupDetail(); });
