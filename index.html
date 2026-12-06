@@ -1225,6 +1225,12 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
         <div class="pil" id="kuotaPil" aria-label="Pilihan cepat jumlah kuota"></div>
         <div class="hint" id="kuotaHint">Kosongkan bila yang diisi hanya pulsa.</div>
       </div>
+      <div class="f hide" id="wrapExp">
+        <label for="kuotaExp">Masa berlaku sampai <span style="font-weight:400;color:var(--abu)">(opsional)</span></label>
+        <input id="kuotaExp" type="date" aria-describedby="expHint">
+        <div class="pil" id="expPil" aria-label="Pilihan cepat masa berlaku"></div>
+        <div class="hint" id="expHint">Pengingat Telegram dikirim pukul 06.00 pada tanggal ini. Kosongkan bila hanya isi pulsa.</div>
+      </div>
       <div class="f hide" id="wrapKet">
         <label for="ket">Keterangan <span style="font-weight:400;color:var(--abu)">(opsional)</span></label>
         <input id="ket" maxlength="100" placeholder="mis. HP Ibu / HP Budi (anak)" enterkeyhint="done" aria-describedby="ketHint">
@@ -1598,6 +1604,7 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
         </div>
       </div>
     </div>
+    <div class="f hide" id="edExpWrap"><label for="edKuotaExp">Masa berlaku sampai (opsional)</label><input id="edKuotaExp" type="date"></div>
     <div class="f hide" id="edKetWrap"><label for="edKet">Keterangan (opsional)</label><input id="edKet" maxlength="100" placeholder="mis. HP Ibu / HP Budi (anak)"></div>
     <div class="hint" style="margin:-6px 0 12px">Nota tidak diganti. Nama file nota di Drive ikut menyesuaikan tanggal &amp; nominal baru.</div>
     <div id="edErr" class="pesan" style="margin-bottom:10px"></div>
@@ -1671,7 +1678,7 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
   // ╔══════════════════════════════════════════════════════════════╗
   // ║  TEMPEL DISINI  →  URL Web App Code.gs (berakhiran /exec)    ║
   // ╚══════════════════════════════════════════════════════════════╝
-  var URL_CODE_GS = 'https://script.google.com/macros/s/AKfycbxdoJTy2LCaWRX2PNcytoNe3TakvPi63ZteMBWKEliqwnGZ953dtLEPNwpeAK4pegH7dw/exec';
+  var URL_CODE_GS = 'https://script.google.com/macros/s/AKfycbzkX50Xb011AoYn4_eZQAjmX-b2UIplPbfax_E-D_6Cbgs12MYNLPPBvv5yWHgzR8Cmqw/exec';
 
   var BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
   var HARI = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
@@ -1939,6 +1946,46 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
   function fmtKuota(n, sat) { return fmtKwh(n) + ' ' + sat; }
   function fmtGb(gb) { return gb < 1 ? Math.round(gb * 1024).toLocaleString('id-ID') + ' MB' : fmtKwh(gb) + ' GB'; }
   function jumlahGb(rows) { var t = 0; rows.forEach(function (x) { t += x.kuotaGb || 0; }); return t; }
+  /* ---------- Kuota HP: masa berlaku (tanggal paket berakhir) ---------- */
+  var PIL_EXP = [7, 14, 30, 60, 90];
+  var EXP_MAKS_HARI = 1830;                                   // sama dengan CONFIG.MAKS_HARI_MASA_BERLAKU di Code.gs
+  function isoValid(t) { return /^\d{4}-\d{2}-\d{2}$/.test(String(t || '')); }
+  function selisihHariIso(a, b) {
+    return Math.round((Date.UTC(Number(b.slice(0, 4)), Number(b.slice(5, 7)) - 1, Number(b.slice(8, 10))) -
+                       Date.UTC(Number(a.slice(0, 4)), Number(a.slice(5, 7)) - 1, Number(a.slice(8, 10)))) / 86400000);
+  }
+  // pesan galat masa berlaku (''= valid / kosong); tglBayar = yyyy-MM-dd
+  function cekMasaBerlaku(exp, tglBayar) {
+    if (!exp) return '';
+    if (!isoValid(exp)) return 'Masa berlaku tidak valid.';
+    if (isoValid(tglBayar)) {
+      if (exp < tglBayar) return 'Masa berlaku tidak boleh lebih awal dari tanggal pembayaran.';
+      if (selisihHariIso(tglBayar, exp) > EXP_MAKS_HARI) return 'Masa berlaku terlalu jauh dari tanggal pembayaran. Periksa kembali tahunnya.';
+    }
+    return '';
+  }
+  function tglDasarExp() { var t = $('tgl').value; return isoValid(t) ? t : (S.hariIni || ''); }
+  function renderPilExp() {
+    var dasar = tglDasarExp(), v = $('kuotaExp').value;
+    $('expPil').innerHTML = PIL_EXP.map(function (n) {
+      var on = !!(dasar && isoValid(v) && v === addDays(dasar, n));
+      return '<button type="button" data-n="' + n + '" class="' + (on ? 'aktif' : '') + '">' + n + ' hari</button>';
+    }).join('');
+  }
+  function hintExp() {
+    var el = $('expHint'), v = $('kuotaExp').value, dasar = tglDasarExp();
+    if (!v) { el.textContent = 'Pengingat Telegram dikirim pukul 06.00 pada tanggal ini. Kosongkan bila hanya isi pulsa.'; return; }
+    var err = cekMasaBerlaku(v, dasar);
+    if (err) { el.textContent = err; return; }
+    el.textContent = '⏳ Berlaku sampai ' + tglPanjang(v) + (isoValid(dasar) ? ' (' + selisihHariIso(dasar, v) + ' hari dari tanggal pembayaran)' : '') +
+      '. Pengingat Telegram pukul 06.00 pada tanggal ini.';
+  }
+  // dipanggil saat tanggal pembayaran / kategori berubah: pilihan cepat "N hari" ikut menyesuaikan tanggal
+  function segarkanExp() {
+    if (S.kat !== 'kuota') return;
+    if (S.expHari) { var d = tglDasarExp(); if (d) $('kuotaExp').value = addDays(d, S.expHari); }
+    renderPilExp(); hintExp();
+  }
   // pemilih satuan MB / GB (tombol segmen)
   function segSet(id, sat) {
     var el = $(id);
@@ -2183,7 +2230,7 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
     var kat = x.kat || S.kat, pln = kat === 'pln', fl = katInfo(kat).folders || [];
     var info = esc(x.tgl) + (pln
       ? ' · ' + esc(labelMeter(x.noPln)) + (x.kwh ? ' · ' + fmtKwh(x.kwh) + ' kWh' : '') + (x.saldo ? ' · saldo ' + fmtKwh(x.saldo) : '')
-      : (x.noPln ? ' · ' + esc(x.noPln) : '') + (x.kuota ? ' · ' + esc(x.kuota) : ''));
+      : (x.noPln ? ' · ' + esc(x.noPln) : '') + (x.kuota ? ' · ' + esc(x.kuota) : '') + (x.expTgl ? ' · s/d ' + esc(x.expTgl) + (S.hariIni && x.exp && x.exp < S.hariIni ? ' (berakhir)' : '') : ''));
     var dua = !!(x.fid2 || x.url2), b = '';
     if (x.fid || x.url) b += '<button type="button" class="chip" data-act="nota" data-i="' + id + '">' + (dua ? esc(fl[0] || 'Nota 1') : 'Nota') + '</button>';
     if (dua) b += '<button type="button" class="chip" data-act="nota2" data-i="' + id + '">' + esc(fl[1] || 'Nota 2') + '</button>';
@@ -2516,6 +2563,7 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
           if (kat === 'kuota') {
             if (x.ket) { judulTx = x.ket; if (x.noPln) ket += ' · ' + x.noPln; }   // judul = untuk siapa; nomor HP pindah ke baris kecil
             if (x.kuota) ket += ' · ' + x.kuota;
+            if (x.expTgl) ket += ' · s/d ' + x.expTgl;
           }
           return '<div class="det-tx"><div class="tg">' + tglKotak(x) + '</div><div class="isi"><b>' + esc(judulTx) + '</b><small>' + esc(ket) + '</small></div>' +
             '<div class="kn"><b>' + esc(rp(x.nominal)) + '</b><small>Σ ' + esc(rp(cumMap[x.row])) + '</small></div></div>';
@@ -2632,7 +2680,7 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
     if (ada) { el.className = 'hint'; el.innerHTML = '📒 Dicatat di tab ' + nama; }
     else { el.className = 'hint baru'; el.innerHTML = '🆕 Tab ' + nama + ' belum ada, akan dibuat otomatis saat disimpan.'; }
   }
-  function tglBerubah() { S.tglManual = true; updateNama(); updateInfoBulan(); }
+  function tglBerubah() { S.tglManual = true; updateNama(); updateInfoBulan(); segarkanExp(); }
   $('tgl').addEventListener('input', tglBerubah);
   $('tgl').addEventListener('change', tglBerubah);
 
@@ -2724,7 +2772,8 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
     var kq = S.kat === 'kuota';
     $('wrapKuota').classList.toggle('hide', !kq);
     $('wrapKet').classList.toggle('hide', !kq);
-    if (kq) { renderPilKuota(); ketBerubah(); hitungHargaKuota(); }
+    $('wrapExp').classList.toggle('hide', !kq);
+    if (kq) { renderPilKuota(); ketBerubah(); hitungHargaKuota(); segarkanExp(); }
     $('wrapNota').classList.toggle('hide', !KI.perluNota);
     $('comboBtn').classList.toggle('hide', !pln);
     $('combo').classList.toggle('nopre', !pln);
@@ -2960,6 +3009,8 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
       var kq = parseKuota($('kuotaJml').value, segNilai('kuotaSat'));
       if (kq !== null && isNaN(kq)) return 'Jumlah kuota harus berupa angka lebih dari 0 (maksimal ' + (segNilai('kuotaSat') === 'MB' ? '10.000.000 MB' : '10.000 GB') + ').';
       if ($('ket').value.trim().length > KET_MAKS) return 'Keterangan maksimal ' + KET_MAKS + ' karakter.';
+      var errExp = cekMasaBerlaku($('kuotaExp').value, t);
+      if (errExp) return errExp;
     }
     if (KI.perluNota && !S.file) return 'Nota belum dipilih. Ambil foto atau pilih file nota.';
     return '';
@@ -2987,6 +3038,7 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
         kuotaJumlah: kat === 'kuota' ? parseKuota($('kuotaJml').value, segNilai('kuotaSat')) : null,
         kuotaSatuan: kat === 'kuota' && String($('kuotaJml').value).trim() ? segNilai('kuotaSat') : '',
         ket: kat === 'kuota' ? $('ket').value.trim() : '',
+        kuotaExp: kat === 'kuota' ? $('kuotaExp').value : '',
         force: !!force
       });
       if (res.status === 'duplikat') {
@@ -2996,7 +3048,7 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
         S.sorot = { tglIso: tglSimpan, nominal: Number(nominalRaw()), exp: Date.now() + 90000 };
         umpanSukses('Tersimpan');
         tampilPesan('ok', '✅ <b>Tersimpan</b> (' + esc(katInfo(kat).label) + ').' + (res.namaFile ? '<br>Nota: <b>' + esc(res.namaFile) + '</b>' : '') +
-          (res.kuota ? '<br>Kuota: <b>' + esc(res.kuota) + '</b>' : '') + (res.ket ? '<br>Untuk: <b>' + esc(res.ket) + '</b>' : '') +
+          (res.kuota ? '<br>Kuota: <b>' + esc(res.kuota) + '</b>' : '') + (res.kuotaExp ? '<br>Berlaku s/d: <b>' + esc(tglPanjang(res.kuotaExp)) + '</b>' : '') + (res.ket ? '<br>Untuk: <b>' + esc(res.ket) + '</b>' : '') +
           '<br>Tab: ' + esc(res.sheet) +
           ' · No. ' + esc(res.no) +
           (res.tabBaru ? '<br>🆕 Tab bulan baru dibuat otomatis.' : '') +
@@ -3007,7 +3059,8 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
         if (kat === 'kuota') {
           ketSimpan($('ket').value);
           $('kuotaJml').value = ''; $('ket').value = '';
-          renderPilKuota(); ketBerubah(); hitungHargaKuota();
+          $('kuotaExp').value = ''; S.expHari = null;
+          renderPilKuota(); ketBerubah(); hitungHargaKuota(); renderPilExp(); hintExp();
         }
         $('nominal').value = ''; $('kwh').value = ''; $('saldo').value = ''; invalidasi();
         if (!plnK) { idSimpan(kat, $('noPln').value.trim()); delete S.nomorKat[kat]; muatNomorKat(kat); }
@@ -3495,7 +3548,7 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
     invalidasi();
     S.paksa = true;                        // data server di-cache 10 menit; setelah ditinggal, ambil yang terbaru
     muatRingkas().then(function () {
-      if (S.hariIni !== lama && !S.tglManual) { $('tgl').value = S.hariIni; updateNama(); updateInfoBulan(); }
+      if (S.hariIni !== lama && !S.tglManual) { $('tgl').value = S.hariIni; updateNama(); updateInfoBulan(); segarkanExp(); }
       if (S.view === 'riwayat') muatRiwayat();
     }).catch(function () { /* diam: data lama tetap tampil */ });
   });
@@ -3730,6 +3783,19 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
     if (!b) return;
     $('kuotaJml').value = b.getAttribute('data-n'); renderPilKuota(); hitungHargaKuota();
   });
+  // Masa berlaku kuota: ketik / pilih tanggal sendiri melepas pilihan cepat; pilihan cepat dihitung dari tanggal pembayaran
+  function expDiubah() { S.expHari = null; renderPilExp(); hintExp(); }
+  $('kuotaExp').addEventListener('input', expDiubah);
+  $('kuotaExp').addEventListener('change', expDiubah);
+  $('expPil').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-n]');
+    if (!b) return;
+    var n = Number(b.getAttribute('data-n')), d = tglDasarExp();
+    if (!d || !isFinite(n)) { hintExp(); return; }
+    if (S.expHari === n && $('kuotaExp').value === addDays(d, n)) { S.expHari = null; $('kuotaExp').value = ''; }   // ketuk lagi = batalkan
+    else { S.expHari = n; $('kuotaExp').value = addDays(d, n); }
+    renderPilExp(); hintExp();
+  });
   $('ket').addEventListener('input', ketBerubah);
   $('ket').addEventListener('focus', renderPilKet);          // saran diperbarui dari riwayat yang sudah termuat
   $('ketPil').addEventListener('click', function (e) {
@@ -3756,6 +3822,8 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
     var kqE = kat === 'kuota';
     $('edKuotaWrap').classList.toggle('hide', !kqE);
     $('edKetWrap').classList.toggle('hide', !kqE);
+    $('edExpWrap').classList.toggle('hide', !kqE);
+    $('edKuotaExp').value = kqE && isoValid(x.exp) ? x.exp : '';
     $('edKuotaJml').value = kqE && x.kuotaJml ? String(x.kuotaJml).replace('.', ',') : '';
     segSet('edKuotaSat', kqE && x.kuotaSat === 'MB' ? 'MB' : 'GB');
     $('edKet').value = kqE ? String(x.ket || '') : '';
@@ -3786,12 +3854,13 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
     else if (kw !== null && isNaN(kw)) err = 'Jumlah kWh harus berupa angka lebih dari 0.';
     else if (sa !== null && isNaN(sa)) err = 'Saldo meter harus berupa angka lebih dari 0.';
     else if (kw !== null && sa !== null && sa + 0.5 < kw) err = 'Saldo meter setelah isi ulang tidak boleh lebih kecil dari kWh yang dibeli.';
-    var satE = segNilai('edKuotaSat'), kuE = null, ketE = '';
+    var satE = segNilai('edKuotaSat'), kuE = null, ketE = '', exE = '';
     if (EDIT.kat === 'kuota') {
-      kuE = parseKuota($('edKuotaJml').value, satE); ketE = $('edKet').value.trim();
+      kuE = parseKuota($('edKuotaJml').value, satE); ketE = $('edKet').value.trim(); exE = $('edKuotaExp').value;
       if (!err) {
         if (kuE !== null && isNaN(kuE)) err = 'Jumlah kuota harus berupa angka lebih dari 0.';
         else if (ketE.length > KET_MAKS) err = 'Keterangan maksimal ' + KET_MAKS + ' karakter.';
+        else err = cekMasaBerlaku(exE, t);
       }
     }
     if (err) { $('edErr').className = 'pesan err'; $('edErr').textContent = err; return; }
@@ -3800,7 +3869,7 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
       var x = EDIT;
       var r = await run('editTransaksi', { pin: PIN, kat: x.kat, asal: { kat: x.kat, y: x.y, m: x.m, row: x.row, tglIso: x.tglIso, nominal: x.nominal },
         noPln: no, tanggal: t, nominal: n, kwh: kw, saldo: sa,
-        kuotaJumlah: kuE, kuotaSatuan: kuE === null ? '' : satE, ket: ketE });
+        kuotaJumlah: kuE, kuotaSatuan: kuE === null ? '' : satE, ket: ketE, kuotaExp: exE });
       tutupEdit();
       if (x.kat === 'kuota') ketSimpan(ketE);
       if (!r.catatan) umpanSukses('Perubahan tersimpan');
@@ -3916,16 +3985,16 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
   }
   function tabelTransaksi(rows, adaKwh) {
     rows = sortRows(rows, 'laporan', opsiTx(S.kat));   // urutan mengikuti pilihan "Urutkan transaksi" di atas laporan
-    var kq = !!S.lapKq;                                 // Kuota HP: tampilkan kolom Keterangan & Kuota bila ada yang terisi
+    var kq = !!S.lapKq, ex = !!S.lapExp;                // Kuota HP: tampilkan kolom Keterangan, Berlaku s/d & Kuota bila ada yang terisi
     var h = '<table><thead><tr><th>No</th><th>Tanggal</th><th>' + (S.kat === 'pln' ? 'Meter / No. PLN' : esc(katInfo(S.kat).idLabel)) + '</th>' +
-      (kq ? '<th>Keterangan</th>' : '') + (adaKwh ? '<th class="r">kWh</th>' : '') + (kq ? '<th class="r">Kuota</th>' : '') + '<th class="r">Nominal</th></tr></thead><tbody>';
+      (kq ? '<th>Keterangan</th>' : '') + (ex ? '<th>Berlaku s/d</th>' : '') + (adaKwh ? '<th class="r">kWh</th>' : '') + (kq ? '<th class="r">Kuota</th>' : '') + '<th class="r">Nominal</th></tr></thead><tbody>';
     rows.forEach(function (x, i) {
       h += '<tr><td>' + (i + 1) + '</td><td>' + esc(x.tgl) + '</td><td>' + esc(S.kat === 'pln' ? labelMeterLengkap(x.noPln) : (x.noPln || '–')) + '</td>' +
-        (kq ? '<td>' + esc(x.ket || '–') + '</td>' : '') +
+        (kq ? '<td>' + esc(x.ket || '–') + '</td>' : '') + (ex ? '<td>' + esc(x.expTgl || '–') + '</td>' : '') +
         (adaKwh ? '<td class="r">' + (x.kwh ? esc(fmtKwh(x.kwh)) : '–') + '</td>' : '') +
         (kq ? '<td class="r">' + esc(x.kuota || '–') + '</td>' : '') + '<td class="r">' + esc(rp(x.nominal)) + '</td></tr>';
     });
-    h += '</tbody><tfoot><tr><td colspan="' + (3 + (kq ? 1 : 0)) + '">Total (' + rows.length + ' transaksi)</td>' + (adaKwh ? '<td class="r">' + (jumlahKwh(rows) ? esc(fmtKwh(jumlahKwh(rows))) : '–') + '</td>' : '') +
+    h += '</tbody><tfoot><tr><td colspan="' + (3 + (kq ? 1 : 0) + (ex ? 1 : 0)) + '">Total (' + rows.length + ' transaksi)</td>' + (adaKwh ? '<td class="r">' + (jumlahKwh(rows) ? esc(fmtKwh(jumlahKwh(rows))) : '–') + '</td>' : '') +
       (kq ? '<td class="r">' + (jumlahGb(rows) ? esc(fmtGb(jumlahGb(rows))) : '–') + '</td>' : '') +
       '<td class="r">' + esc(rp(jumlahRp(rows))) + '</td></tr></tfoot></table>';
     return h;
@@ -3934,7 +4003,8 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
     var semua = [];
     bulanRows.forEach(function (b) { semua = semua.concat(b.rows); });
     var adaKwh = semua.some(function (x) { return x.kwh; });
-    S.lapKq = S.kat === 'kuota' && semua.some(function (x) { return x.kuota || x.ket; });
+    S.lapKq = S.kat === 'kuota' && semua.some(function (x) { return x.kuota || x.ket || x.exp; });
+    S.lapExp = S.kat === 'kuota' && semua.some(function (x) { return x.exp; });
     var judul = jenis === 'bulan' ? BULAN[m0] + ' ' + y : 'Tahun ' + y;
     var plnL = S.kat === 'pln';
     var h = '<h2>' + (plnL ? 'Laporan Pembelian Token Listrik PLN' : 'Laporan Pembayaran ' + esc(katInfo(S.kat).label)) + '</h2><div class="doc-sub">Periode: <b>' + esc(judul) + '</b>' +
@@ -4133,14 +4203,14 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
     var rows = S.csvRows || [];
     if (!rows.length) { toast('Tidak ada data untuk diunduh.', 'err'); return; }
     var KI = katInfo(S.kat), pln = S.kat === 'pln', kd = function (n) { return n ? String(n).replace('.', ',') : ''; };
-    var adaKq = rows.some(function (x) { return x.kuota || x.ket; });   // kolom kuota hanya bila ada datanya
+    var adaKq = rows.some(function (x) { return x.kuota || x.ket || x.exp; });   // kolom kuota hanya bila ada datanya
     var baris = [['Tanggal', 'Kategori', S.csvGab ? 'No. PLN / ID pelanggan' : (pln ? 'No. PLN' : KI.idLabel), 'Nama meter', 'Nominal (Rp)', 'kWh', 'Saldo meter (kWh)']
-      .concat(adaKq ? ['Jumlah kuota', 'Satuan kuota', 'Keterangan'] : [])];
+      .concat(adaKq ? ['Jumlah kuota', 'Satuan kuota', 'Keterangan', 'Masa berlaku'] : [])];
     rows.forEach(function (x) {
       baris.push([csvSel(x.tgl), csvSel(katInfo(x.kat || S.kat).label), csvSel(x.noPln), csvSel((x.kat || S.kat) === 'pln' ? namaMeter(x.noPln) : ''), csvSel(x.nominal, true), csvSel(kd(x.kwh), true), csvSel(kd(x.saldo), true)]
-        .concat(adaKq ? [csvSel(kd(x.kuotaJml), true), csvSel(x.kuotaSat || (x.kuota && !x.kuotaJml ? x.kuota : '')), csvSel(x.ket || '')] : []));
+        .concat(adaKq ? [csvSel(kd(x.kuotaJml), true), csvSel(x.kuotaSat || (x.kuota && !x.kuotaJml ? x.kuota : '')), csvSel(x.ket || ''), csvSel(x.expTgl || '')] : []));
     });
-    baris.push(['Total', '', '', '', jumlahRp(rows), '', ''].concat(adaKq ? ['', '', ''] : []));
+    baris.push(['Total', '', '', '', jumlahRp(rows), '', ''].concat(adaKq ? ['', '', '', ''] : []));
     var blob = new Blob(['\uFEFF' + baris.map(function (r) { return r.join(';'); }).join('\r\n')], { type: 'text/csv;charset=utf-8' });
     var a = document.createElement('a'), u = URL.createObjectURL(blob);
     a.href = u; a.download = (S.judulLaporan || 'laporan').replace(/[^\w\- ]+/g, '') + '.csv';
