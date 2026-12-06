@@ -270,7 +270,7 @@ html[data-tema="gelap"] .ambil .opsi b{color:var(--teks)}
 .toast.tampil{display:block}.toast.err{background:#9b1c1c}.toast.ok{background:#14632f}
 
 .dlg .kartu{max-height:92vh;overflow:auto}
-#editBox .kartu{max-width:380px}
+#editBox .kartu{max-width:420px;max-height:92vh;max-height:92dvh;overflow:auto}
 
 /* pratinjau nota */
 .overlay.vw{background:#000;padding:0;align-items:stretch;justify-content:stretch;z-index:70}
@@ -585,7 +585,9 @@ html:not(.kunci) .nav{animation:navMasuk .5s .1s cubic-bezier(.2,.8,.2,1) backwa
 .doc svg{max-width:100%;height:auto;display:block}
 .doc svg,.doc i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .doc .rapat th,.doc .rapat td{padding:4px 5px;font-size:11.5px}
-.meter-row.terkunci input{background:var(--chip);opacity:.85}
+.ed-nota{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--garis)}
+.ed-nota:last-child{border-bottom:0}.ed-nota .isi{flex:1;min-width:0}.ed-nota .isi b{display:block}
+.ed-nota .isi small{display:block;color:var(--abu);font-size:12px;word-break:break-word}.ed-nota .item-aksi{flex-wrap:wrap;justify-content:flex-end}
 
 /* ================= v8: pengurutan (sort) ================= */
 .sortbar{display:flex;align-items:center;gap:8px;margin:2px 0 10px;flex-wrap:nowrap}
@@ -1422,7 +1424,7 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
       <h4 class="sub-judul">Kategori tambahan</h4>
       <div id="setKustomList"></div>
       <button type="button" class="btn sekunder" id="setTambahKustom" style="margin-bottom:6px">+ Tambah kategori</button>
-      <div class="hint">Untuk tagihan lain (mis. Iuran RT, Gas, Cicilan). Kategori tambahan tidak memakai arsip nota. Nama tidak bisa diubah setelah disimpan. Menghapus kategori hanya menyembunyikannya, data di spreadsheet tetap ada. Tekan “Simpan pengaturan” agar berlaku; anggaran dan jatuh tempo bisa diisi setelah itu.</div>
+      <div class="hint">Untuk tagihan lain (mis. Iuran RT, Gas, Cicilan). Kategori tambahan tidak memakai arsip nota. Nama dan label nomor bisa diubah kapan saja (judul blok di semua tab bulan ikut diganti). Menghapus kategori hanya menyembunyikannya, data di spreadsheet tetap ada. Tekan “Simpan pengaturan” agar berlaku; anggaran dan jatuh tempo bisa diisi setelah itu.</div>
 
       <h4 class="sub-judul">Daftar meter</h4>
       <div id="setMeterList"></div>
@@ -1588,6 +1590,8 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
 <div class="overlay dlg" id="editBox">
   <div class="kartu" role="dialog" aria-modal="true" aria-label="Ubah transaksi">
     <h3 style="font-size:17px;margin-bottom:12px">Ubah transaksi</h3>
+    <div class="f"><label for="edKat">Kategori</label><select id="edKat"></select></div>
+    <div class="hint hide" id="edKatInfo" style="margin:-6px 0 12px"></div>
     <div class="f hide" id="edMeterWrap"><label for="edMeter">Meter</label><select id="edMeter"></select></div>
     <div class="f"><label for="edNoPln" id="edNoLabel">No. PLN</label><input id="edNoPln" inputmode="numeric" maxlength="14"></div>
     <div class="f"><label for="edTgl">Tanggal pembelian</label><input id="edTgl" type="date"></div>
@@ -1606,7 +1610,9 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
     </div>
     <div class="f hide" id="edExpWrap"><label for="edKuotaExp">Masa berlaku sampai (opsional)</label><input id="edKuotaExp" type="date"></div>
     <div class="f hide" id="edKetWrap"><label for="edKet">Keterangan (opsional)</label><input id="edKet" maxlength="100" placeholder="mis. HP Ibu / HP Budi (anak)"></div>
-    <div class="hint" style="margin:-6px 0 12px">Nota tidak diganti. Nama file nota di Drive ikut menyesuaikan tanggal &amp; nominal baru.</div>
+    <div class="f" id="edNotaWrap"><label>Nota / bukti pembayaran</label><div id="edNotaList"></div>
+      <input id="edFile" type="file" accept="image/*,application/pdf" hidden></div>
+    <div class="hint" style="margin:-6px 0 12px">Nota baru diunggah ke folder Drive kategori; nota lama baru dibuang ke Sampah setelah perubahan tersimpan. Nama file nota ikut menyesuaikan tanggal &amp; nominal baru.</div>
     <div id="edErr" class="pesan" style="margin-bottom:10px"></div>
     <div class="baris">
       <button type="button" class="btn sekunder" id="edBatal">Batal</button>
@@ -1678,7 +1684,7 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
   // ╔══════════════════════════════════════════════════════════════╗
   // ║  TEMPEL DISINI  →  URL Web App Code.gs (berakhiran /exec)    ║
   // ╚══════════════════════════════════════════════════════════════╝
-  var URL_CODE_GS = 'https://script.google.com/macros/s/AKfycbzkX50Xb011AoYn4_eZQAjmX-b2UIplPbfax_E-D_6Cbgs12MYNLPPBvv5yWHgzR8Cmqw/exec';
+  var URL_CODE_GS = 'https://script.google.com/macros/s/AKfycbyOztL6k-I7nKthH0uNSAUx14Z4NQegIWJa0Hm7gq6Om-DXSRzrDcNK3wxnawhAVE5mqQ/exec';
 
   var BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
   var HARI = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
@@ -2277,7 +2283,7 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
     var urutB = daftarB === null ? null : sortRows(daftarB, 'beranda', opsiTx(S.kat)), BER_MAKS = 5;
     $('terbaruIsi').innerHTML = urutB === null ? skelList(3) :
       (urutB.length ? (urutB.length > 1 ? sortBarHtml('beranda', opsiTx(S.kat)) : '') +
-         urutB.slice(0, BER_MAKS).map(function (x) { return itemHtml(x, false); }).join('') +
+         urutB.slice(0, BER_MAKS).map(function (x) { return itemHtml(x, true); }).join('') +
          (urutB.length > BER_MAKS ? '<div class="kecil" style="margin-top:8px">Menampilkan ' + BER_MAKS + ' dari ' + urutB.length + ' transaksi. Ketuk “Lihat semua” untuk daftar lengkap.</div>' : '') :
        keadaanHtml('kosong', 'Belum ada transaksi', 'Belum ada catatan ' + (pln ? '' : KI.label + ' ') + 'di ' + (d.bulanLabel || 'bulan ini') + '. Catat yang pertama sekarang.', '<button type="button" class="btn" data-go="transaksi">Catat transaksi</button>'));
     renderAnggaran(); renderTren(); renderBanding(); renderKwh(); renderRingkasKat(); renderKartuStat();
@@ -2565,8 +2571,10 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
             if (x.kuota) ket += ' · ' + x.kuota;
             if (x.expTgl) ket += ' · s/d ' + x.expTgl;
           }
+          var idT = ++S.regN; S.reg[idT] = x;
           return '<div class="det-tx"><div class="tg">' + tglKotak(x) + '</div><div class="isi"><b>' + esc(judulTx) + '</b><small>' + esc(ket) + '</small></div>' +
-            '<div class="kn"><b>' + esc(rp(x.nominal)) + '</b><small>Σ ' + esc(rp(cumMap[x.row])) + '</small></div></div>';
+            '<div class="kn"><b>' + esc(rp(x.nominal)) + '</b><small>Σ ' + esc(rp(cumMap[x.row])) + '</small></div>' +
+            '<button type="button" class="ib" data-act="ubah" data-i="' + idT + '" aria-label="Ubah transaksi">' + IKON_UBAH + '</button></div>';
         }).join('') + '</div><div class="totalbar"><span>Total ' + esc(r.label) + '</span><span>' + esc(rp(total)) + '</span></div>';
       if (pln && !meter && r.totalAll !== null && r.totalAll !== undefined) {
         h += '<div class="totalbar all2"><span>Total keseluruhan</span><span>' + esc(rp(r.totalAll)) + '</span></div>';
@@ -2583,8 +2591,8 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
         tile('Transaksi terakhir', esc(tglSingkat(urut[n - 1])), esc(rp(urut[n - 1].nominal))) +
         tile('Total', esc(rp(total))) + tile('Rata-rata / transaksi', esc(rp(total / n))) + '</div>' + kat2 + grup +
         '<h4 class="det-h">Semua transaksi</h4>' + (n > 1 ? sortBarHtml('detailTx', opsiTx(kat)) : '') +
-        sortRows(urut, 'detailTx', opsiTx(kat)).map(function (x) { return itemHtml(x, false); }).join('') +
-        '<button type="button" class="btn sekunder" id="detKeRw" data-go="riwayat" style="margin-top:14px">Buka di Riwayat untuk ubah / hapus</button>';
+        sortRows(urut, 'detailTx', opsiTx(kat)).map(function (x) { return itemHtml(x, true); }).join('') +
+        '<button type="button" class="btn sekunder" id="detKeRw" data-go="riwayat" style="margin-top:14px">Buka di Riwayat</button>';
     }
     box.innerHTML = h;
   }
@@ -2807,8 +2815,7 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
   var MAX_BYTES = 8 * 1024 * 1024;
   function kbMb(n) { return n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB'; }
 
-  async function prosesFile(file) {
-    hapusPesan();
+  async function bacaFileNota(file) {
     var blob, mime, ext, tipe = file.type || '';
     if (!tipe) {   // sebagian pemilih file (Android / file manager) tidak mengisi type: tebak dari ekstensi nama file
       var em = /\.(pdf|png|jpe?g|webp|gif)$/i.exec(file.name || '');
@@ -2830,7 +2837,11 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
     }
     if (blob.size > MAX_BYTES) throw new Error('Ukuran nota terlalu besar (' + kbMb(blob.size) + '). Maksimal 8 MB.');
     var b64 = await bacaBase64(blob);
-    S.file = { base64: b64, mime: mime, ext: ext, nama: file.name, size: blob.size, blob: blob };
+    return { base64: b64, mime: mime, ext: ext, nama: file.name || 'nota' + ext, size: blob.size, blob: blob };
+  }
+  async function prosesFile(file) {
+    hapusPesan();
+    S.file = await bacaFileNota(file);
     tampilPreview();
     updateNama();
   }
@@ -3329,6 +3340,7 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
     if (!el) return;
     var x = S.reg[el.getAttribute('data-i')], act = el.getAttribute('data-act');
     if (!x) return;
+    if ((act === 'ubah' || act === 'hapus') && $('detBox').classList.contains('tampil')) tutupDetail();
     if (act === 'nota') bukaNota(x); else if (act === 'nota2') bukaNota({ fid: x.fid2, url: x.url2, nominal: x.nominal }); else if (act === 'ubah') bukaEdit(x); else if (act === 'hapus') hapusItem(x);
   });
   function segarkanSetelahUbah() {
@@ -3639,7 +3651,7 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
     $('setAnggaran').value = SET.anggaran ? 'Rp ' + ribuan(SET.anggaran) : '';
     renderBarisMeter(SET.meter);
     renderBarisKat();
-    renderBarisKustom((SET.kategoriBaru || []).map(function (c) { return { label: c.label, idLabel: c.idLabel, tersimpan: true }; }));
+    renderBarisKustom((SET.kategoriBaru || []).map(function (c) { return { kat: c.kat, label: c.label, idLabel: c.idLabel, tersimpan: true }; }));
     $('setPengOn').checked = !!SET.pengingat.aktif;
     $('setPengHari').value = String(SET.pengingat.hari || 3);
     $('setPengEmail').value = SET.pengingat.email || '';
@@ -3686,11 +3698,11 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
     list.forEach(function (c) {
       var row = document.createElement('div');
       row.className = 'meter-row' + (c.tersimpan ? ' terkunci' : '');
+      row.setAttribute('data-kat', c.kat || '');
       row.innerHTML = '<input class="kNama" maxlength="20" placeholder="Nama (mis. Iuran RT)" aria-label="Nama kategori"><input class="kId" maxlength="20" placeholder="Label nomor" aria-label="Label nomor pelanggan">' +
         '<button type="button" class="ib merah" data-hapus-kustom aria-label="Hapus kategori">' + IKON_HAPUS + '</button>';
       var n = row.querySelector('.kNama'), i = row.querySelector('.kId');
       n.value = c.label || ''; i.value = c.idLabel || '';
-      if (c.tersimpan) { n.readOnly = true; i.readOnly = true; }   // nama tidak bisa diubah setelah tersimpan
       box.appendChild(row);
     });
   }
@@ -3698,12 +3710,12 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
     var out = [];
     Array.prototype.forEach.call($('setKustomList').querySelectorAll('.meter-row'), function (r) {
       var nama = r.querySelector('.kNama').value.trim(), idl = r.querySelector('.kId').value.trim();
-      if (nama || idl || longgar) out.push({ label: nama, idLabel: idl, tersimpan: r.classList.contains('terkunci') });
+      if (nama || idl || longgar) out.push({ kat: r.getAttribute('data-kat') || '', label: nama, idLabel: idl, tersimpan: r.classList.contains('terkunci') });
     });
     return out;
   }
   $('setTambahKustom').onclick = function () {
-    var cur = kumpulKustom(true); cur.push({ label: '', idLabel: '', tersimpan: false }); renderBarisKustom(cur);
+    var cur = kumpulKustom(true); cur.push({ kat: '', label: '', idLabel: '', tersimpan: false }); renderBarisKustom(cur);
     var n = $('setKustomList').querySelectorAll('.kNama'); if (n.length) n[n.length - 1].focus();
   };
   $('setKustomList').addEventListener('click', function (e) {
@@ -3725,9 +3737,14 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
     var preset = $('setPreset').value.split(/[\s,;]+/).map(function (s) { return Number(digits(s)); }).filter(function (n) { return n > 0; });
     var data = {
       preset: preset, noPlnBawaan: digits($('setBawaan').value), anggaran: Number(digits($('setAnggaran').value)) || 0,
-      meter: kumpulMeter(false), kategoriBaru: kumpulKustom(false).map(function (c) { return { label: c.label, idLabel: c.idLabel }; }), anggaranKat: kumpulKat().a, jatuhTempo: kumpulKat().t,
+      meter: kumpulMeter(false), kategoriBaru: kumpulKustom(false).map(function (c) { return { kat: c.kat, label: c.label, idLabel: c.idLabel }; }), anggaranKat: kumpulKat().a, jatuhTempo: kumpulKat().t,
       pengingat: { aktif: $('setPengOn').checked, hari: Number(digits($('setPengHari').value)) || 3, email: $('setPengEmail').value.trim() }
     };
+    var diganti = data.kategoriBaru.filter(function (c) {
+      var l = (SET.kategoriBaru || []).filter(function (z) { return z.kat === c.kat; })[0];
+      return l && (l.label !== c.label || l.idLabel !== c.idLabel);
+    });
+    if (diganti.length && !(await konfirmasi('Ganti nama kategori?', 'Judul blok kategori di SEMUA tab bulan ikut diganti. Proses bisa beberapa detik.', 'Ganti & simpan'))) return;
     btn.disabled = true; btn.classList.add('load'); $('setSimpanTeks').textContent = 'Menyimpan…';
     try {
       var r = await run('simpanPengaturan', PIN, data);
@@ -3805,45 +3822,105 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
     if (v != null) { $('ket').value = v; ketBerubah(); }
   });
 
-  /* ---------- ubah transaksi ---------- */
+  /* ---------- ubah transaksi: semua kolom + kategori + nota ---------- */
   var EDIT = null;
-  function bukaEdit(x) {
-    EDIT = x;
-    var kat = x.kat || S.kat, pln = kat === 'pln', KI = katInfo(kat);
-    EDIT.kat = kat;
+  function edKat() { return $('edKat').value || (EDIT && EDIT.kat) || 'pln'; }
+  function edJumlahSlot() {
+    return Math.min(2, Math.max((katInfo(EDIT.kat).folders || []).length, (katInfo(edKat()).folders || []).length, 1));
+  }
+  function edIsiKategori(kat) {
+    var h = S.kategori.map(function (k) { return '<option value="' + esc(k.kat) + '">' + esc(k.label) + '</option>'; }).join('');
+    $('edKat').innerHTML = h;
+    $('edKat').value = kat;
+    if ($('edKat').value !== kat) { $('edKat').insertAdjacentHTML('beforeend', '<option value="' + esc(kat) + '">' + esc(katInfo(kat).label) + '</option>'); $('edKat').value = kat; }
+  }
+  function btnNota(t, a) { return '<button type="button" class="chip" data-na="' + a + '">' + t + '</button>'; }
+  function edRenderNota() {
+    if (!EDIT) return;
+    var fl = katInfo(edKat()).folders || [], flA = katInfo(EDIT.kat).folders || [], ns = edJumlahSlot(), h = '';
+    for (var i = 0; i < ns; i++) {
+      var st = EDIT.n[i], punya = i < fl.length, lb = fl[i] || flA[i] || (ns > 1 ? 'Nota ' + (i + 1) : 'Nota'), teks, tombol = '';
+      if (st.aksi === 'ganti') { teks = (st.ada ? 'Diganti dengan: ' : 'Ditambahkan: ') + esc(st.file.nama) + ' (' + kbMb(st.file.size) + ')'; tombol = btnNota('Pilih lain', 'pilih') + btnNota('Batal', 'batal'); }
+      else if (st.aksi === 'hapus') { teks = 'Akan dihapus saat disimpan'; tombol = btnNota('Batal', 'batal'); }
+      else if (st.ada) {
+        teks = punya ? 'Tersimpan di Drive' : 'Tersimpan, tetapi kategori ini tidak punya arsip nota. Hapus dulu atau pilih kategori lain.';
+        tombol = btnNota('Lihat', 'lihat') + (punya ? btnNota('Ganti', 'pilih') : '') + btnNota('Hapus', 'hapus');
+      } else { teks = punya ? 'Belum ada nota' : 'Kategori ini tidak memakai arsip nota'; tombol = punya ? btnNota('Tambah', 'pilih') : ''; }
+      h += '<div class="ed-nota" data-slot="' + i + '"><div class="isi"><b>' + esc(lb) + '</b><small>' + teks + '</small></div><div class="item-aksi">' + tombol + '</div></div>';
+    }
+    $('edNotaList').innerHTML = h;
+  }
+  function edTerapkanKat() {
+    if (!EDIT) return;
+    var kat = edKat(), pln = kat === 'pln', KI = katInfo(kat), kqE = kat === 'kuota', pindah = kat !== EDIT.kat;
     $('edNoLabel').textContent = pln ? 'No. PLN' : KI.idLabel + ' (opsional)';
     $('edNoPln').maxLength = pln ? 14 : 30;
     $('edNoPln').inputMode = pln ? 'numeric' : 'text';
-    $('edNoPln').value = pln ? digits(x.noPln) : String(x.noPln || '');
+    if (pln) $('edNoPln').value = digits($('edNoPln').value);
+    $('edKwhWrap').classList.toggle('hide', !pln);
+    $('edSaldoWrap').classList.toggle('hide', !pln);
+    $('edMeterWrap').classList.toggle('hide', !pln || !SET.meter.length);
+    $('edMeter').value = pln && SET.meter.some(function (m) { return m.no === digits($('edNoPln').value); }) ? digits($('edNoPln').value) : '';
+    $('edKuotaWrap').classList.toggle('hide', !kqE);
+    $('edKetWrap').classList.toggle('hide', !kqE);
+    $('edExpWrap').classList.toggle('hide', !kqE);
+    $('edKatInfo').classList.toggle('hide', !pindah);
+    if (pindah) $('edKatInfo').textContent = 'Transaksi dipindahkan dari ' + katInfo(EDIT.kat).label + ' ke ' + KI.label + '. Nota yang dipertahankan ikut dipindah ke folder arsip ' + KI.label + '.';
+    edRenderNota();
+  }
+  function bukaEdit(x) {
+    var kat = x.kat || S.kat;
+    EDIT = x; EDIT.kat = kat;
+    EDIT.n = [
+      { ada: !!(x.fid || x.url), fid: x.fid, url: x.url, aksi: 'tetap', file: null },
+      { ada: !!(x.fid2 || x.url2), fid: x.fid2, url: x.url2, aksi: 'tetap', file: null }
+    ];
+    edIsiKategori(kat);
+    $('edNoPln').value = kat === 'pln' ? digits(x.noPln) : String(x.noPln || '');
     $('edTgl').value = x.tglIso || '';
     $('edNominal').value = 'Rp ' + ribuan(x.nominal);
     $('edKwh').value = x.kwh ? String(x.kwh).replace('.', ',') : '';
     $('edSaldo').value = x.saldo ? String(x.saldo).replace('.', ',') : '';
     var kqE = kat === 'kuota';
-    $('edKuotaWrap').classList.toggle('hide', !kqE);
-    $('edKetWrap').classList.toggle('hide', !kqE);
-    $('edExpWrap').classList.toggle('hide', !kqE);
     $('edKuotaExp').value = kqE && isoValid(x.exp) ? x.exp : '';
     $('edKuotaJml').value = kqE && x.kuotaJml ? String(x.kuotaJml).replace('.', ',') : '';
     segSet('edKuotaSat', kqE && x.kuotaSat === 'MB' ? 'MB' : 'GB');
     $('edKet').value = kqE ? String(x.ket || '') : '';
-    $('edKwhWrap').classList.toggle('hide', !pln);
-    $('edSaldoWrap').classList.toggle('hide', !pln);
-    $('edMeterWrap').classList.toggle('hide', !pln || !SET.meter.length);
     $('edErr').className = 'pesan'; $('edErr').textContent = '';
-    $('edMeter').value = pln && SET.meter.some(function (m) { return m.no === digits(x.noPln); }) ? digits(x.noPln) : '';
+    edTerapkanKat();
     $('editBox').classList.add('tampil');
   }
-  function tutupEdit() { $('editBox').classList.remove('tampil'); EDIT = null; }
+  function tutupEdit() { $('editBox').classList.remove('tampil'); EDIT = null; $('edFile').value = ''; }
   $('edBatal').onclick = tutupEdit;
+  $('edKat').onchange = edTerapkanKat;
   $('edMeter').onchange = function () { if (this.value) $('edNoPln').value = this.value; };
-  $('edNoPln').addEventListener('input', function () { if (EDIT && EDIT.kat !== 'pln') return; this.value = digits(this.value); $('edMeter').value = SET.meter.some(function (m) { return m.no === $('edNoPln').value; }) ? $('edNoPln').value : ''; });
+  $('edNoPln').addEventListener('input', function () { if (edKat() !== 'pln') return; this.value = digits(this.value); $('edMeter').value = SET.meter.some(function (m) { return m.no === $('edNoPln').value; }) ? $('edNoPln').value : ''; });
   $('edNominal').addEventListener('input', function () { formatRupiahInput(this); });
+  $('edNotaList').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-na]') : null;
+    if (!b || !EDIT) return;
+    var row = b.closest('.ed-nota'), i = Number(row.getAttribute('data-slot')), a = b.getAttribute('data-na'), st = EDIT.n[i];
+    if (a === 'lihat') bukaNota({ fid: st.fid, url: st.url, nominal: EDIT.nominal });
+    else if (a === 'pilih') { EDIT.slotPilih = i; $('edFile').value = ''; $('edFile').click(); }
+    else if (a === 'hapus') { st.aksi = 'hapus'; st.file = null; edRenderNota(); }
+    else if (a === 'batal') { st.aksi = 'tetap'; st.file = null; edRenderNota(); }
+  });
+  $('edFile').addEventListener('change', async function () {
+    var f = this.files && this.files[0], i = EDIT ? EDIT.slotPilih : -1;
+    if (!f || !EDIT || i < 0) return;
+    try {
+      var o = await bacaFileNota(f);
+      if (!EDIT) return;
+      EDIT.n[i].aksi = 'ganti'; EDIT.n[i].file = o;
+      $('edErr').className = 'pesan'; $('edErr').textContent = '';
+      edRenderNota();
+    } catch (er) { $('edErr').className = 'pesan err'; $('edErr').textContent = er.message || 'Gagal membaca file nota.'; }
+  });
   $('edSimpan').onclick = async function () {
     if (!EDIT) return;
     var btn = $('edSimpan');
     if (btn.disabled) return;
-    var plnE = EDIT.kat === 'pln';
+    var kat = edKat(), plnE = kat === 'pln', KIb = katInfo(kat), flB = KIb.folders || [];
     var no = plnE ? digits($('edNoPln').value) : $('edNoPln').value.trim(), t = $('edTgl').value, n = Number(digits($('edNominal').value)),
         kw = plnE ? parseKwh($('edKwh').value) : null, sa = plnE ? parseKwh($('edSaldo').value) : null, err = '';
     if (plnE && !/^\d{6,14}$/.test(no)) err = 'No. PLN harus berupa angka 6–14 digit.';
@@ -3855,7 +3932,7 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
     else if (sa !== null && isNaN(sa)) err = 'Saldo meter harus berupa angka lebih dari 0.';
     else if (kw !== null && sa !== null && sa + 0.5 < kw) err = 'Saldo meter setelah isi ulang tidak boleh lebih kecil dari kWh yang dibeli.';
     var satE = segNilai('edKuotaSat'), kuE = null, ketE = '', exE = '';
-    if (EDIT.kat === 'kuota') {
+    if (kat === 'kuota') {
       kuE = parseKuota($('edKuotaJml').value, satE); ketE = $('edKet').value.trim(); exE = $('edKuotaExp').value;
       if (!err) {
         if (kuE !== null && isNaN(kuE)) err = 'Jumlah kuota harus berupa angka lebih dari 0.';
@@ -3863,17 +3940,32 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
         else err = cekMasaBerlaku(exE, t);
       }
     }
+    // nota: satu instruksi per slot (tetap / ganti / hapus)
+    var ns = edJumlahSlot(), nota = [], notaBerubah = false, adaHapus = false;
+    for (var i = 0; i < ns && !err; i++) {
+      var st = EDIT.n[i];
+      if (st.aksi === 'tetap' && st.ada && i >= flB.length) { err = 'Kategori ' + KIb.label + ' tidak punya arsip untuk nota yang ada. Hapus nota itu dulu atau pilih kategori lain.'; break; }
+      if (st.aksi === 'ganti') { nota.push({ aksi: 'ganti', mime: st.file.mime, base64: st.file.base64 }); notaBerubah = true; }
+      else { nota.push({ aksi: st.aksi }); if (st.aksi === 'hapus') { notaBerubah = true; adaHapus = true; } }
+    }
     if (err) { $('edErr').className = 'pesan err'; $('edErr').textContent = err; return; }
-    btn.disabled = true; btn.classList.add('load'); $('edSimpanTeks').textContent = 'Menyimpan…';
+    if (adaHapus) {
+      var oke = await konfirmasi('Hapus nota?', 'Nota yang ditandai “hapus” akan dibuang ke Sampah Drive setelah perubahan tersimpan.', 'Lanjut simpan', true);
+      if (!oke || !EDIT) return;
+    }
+    btn.disabled = true; btn.classList.add('load'); $('edSimpanTeks').textContent = notaBerubah ? 'Menyimpan & mengunggah…' : 'Menyimpan…';
     try {
       var x = EDIT;
-      var r = await run('editTransaksi', { pin: PIN, kat: x.kat, asal: { kat: x.kat, y: x.y, m: x.m, row: x.row, tglIso: x.tglIso, nominal: x.nominal },
+      var r = await run('editTransaksi', { pin: PIN, kat: x.kat, katBaru: kat, asal: { kat: x.kat, y: x.y, m: x.m, row: x.row, tglIso: x.tglIso, nominal: x.nominal },
         noPln: no, tanggal: t, nominal: n, kwh: kw, saldo: sa,
-        kuotaJumlah: kuE, kuotaSatuan: kuE === null ? '' : satE, ket: ketE, kuotaExp: exE });
+        kuotaJumlah: kuE, kuotaSatuan: kuE === null ? '' : satE, ket: ketE, kuotaExp: exE,
+        nota: notaBerubah ? nota : undefined });
       tutupEdit();
-      if (x.kat === 'kuota') ketSimpan(ketE);
+      if (kat === 'kuota') ketSimpan(ketE);
       if (!r.catatan) umpanSukses('Perubahan tersimpan');
-      toast((r.pindahBulan ? 'Tersimpan. Transaksi dipindahkan ke tab ' + r.sheet + '.' : 'Perubahan tersimpan.') + (r.catatan ? ' ' + r.catatan : ''), r.catatan ? '' : 'ok');
+      var pesan = r.pindahKategori ? 'Tersimpan. Transaksi dipindahkan ke ' + KIb.label + ' (tab ' + r.sheet + ').'
+                : r.pindahBulan ? 'Tersimpan. Transaksi dipindahkan ke tab ' + r.sheet + '.' : 'Perubahan tersimpan.';
+      toast(pesan + (r.catatan ? ' ' + r.catatan : ''), r.catatan ? '' : 'ok');
       await segarkanSetelahUbah();
     } catch (e) { $('edErr').className = 'pesan err'; $('edErr').textContent = e.message || 'Gagal menyimpan.'; }
     finally { btn.disabled = false; btn.classList.remove('load'); $('edSimpanTeks').textContent = 'Simpan'; }
