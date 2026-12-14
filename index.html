@@ -474,10 +474,56 @@ html.kunci .splash{display:flex}
 @media (max-height:620px) and (max-width:899px){.lg-wrap{gap:8px}.lg-brand h1{font-size:21px}.lg-sapa{display:none}.lg-ring{width:calc(var(--k) * 1.2)}}
 @media (prefers-reduced-motion:reduce){.login,.login *{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media print{.login{display:none!important}}
-.judul .keluar{margin-left:auto;flex:none;border:0;background:rgba(255,255,255,.16);color:#fff;width:38px;height:38px;border-radius:12px;
+.judul>div:not(.hero-kanan){min-width:0;flex:1}
+.hero-kanan{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+.judul .keluar{margin-left:0;flex:none;border:0;background:rgba(255,255,255,.16);color:#fff;width:38px;height:38px;border-radius:12px;
   display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,transform .12s}
 .judul .keluar:hover{background:rgba(255,255,255,.26)}
 .judul .keluar:active{transform:scale(.92)}
+
+/* ================= Tombol Mode Siang / Malam (Celestial Horizon Switch) ================= */
+.tema-sw{position:relative;border:1px solid rgba(186,230,253,.75);border-radius:999px;padding:3px;width:54px;height:28px;
+  background:linear-gradient(135deg,#38bdf8 0%,#0ea5e9 55%,#0b5ea8 100%);
+  box-shadow:inset 0 2px 5px rgba(3,105,161,.35),0 2px 8px rgba(14,165,233,.28);
+  cursor:pointer;display:inline-flex;align-items:center;flex:none;overflow:hidden;-webkit-tap-highlight-color:transparent;
+  transition:background .45s ease,border-color .45s ease,box-shadow .45s ease,transform .15s ease}
+.tema-sw.compact{width:50px;height:26px}
+.tema-sw:active{transform:scale(.94)}
+.tema-sw:focus-visible,.nav .nav-tema:focus-visible{outline:2px solid #f6c200;outline-offset:2px}
+html[data-tema="gelap"] .tema-sw{border-color:rgba(129,140,248,.42);
+  background:linear-gradient(135deg,#091121 0%,#162447 55%,#1f2f57 100%);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.65),0 0 12px rgba(99,102,241,.28)}
+.tema-stars{position:absolute;inset:0;pointer-events:none}
+.tema-stars i{position:absolute;border-radius:50%;background:#fff;opacity:0;transform:scale(0);transition:opacity .45s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.tema-stars i:nth-child(1){width:3px;height:3px;left:8px;top:6px;transition-delay:.06s}
+.tema-stars i:nth-child(2){width:2px;height:2px;left:16px;top:14px;background:#fef3c7;transition-delay:.14s}
+.tema-stars i:nth-child(3){width:2.5px;height:2.5px;left:10px;bottom:5px;background:#bae6fd;transition-delay:.2s}
+html[data-tema="gelap"] .tema-stars i{opacity:.95;transform:scale(1)}
+.tema-cloud{position:absolute;right:5px;bottom:4px;width:19px;height:11px;fill:rgba(255,255,255,.88);pointer-events:none;
+  transition:transform .45s ease,opacity .35s ease}
+html[data-tema="gelap"] .tema-cloud{transform:translateX(10px);opacity:0}
+.tema-orb{position:relative;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#fde68a 0%,#fbbf24 55%,#f59e0b 100%);
+  box-shadow:0 0 10px rgba(251,191,36,.85),inset 0 1px 2px rgba(255,255,255,.75);
+  transition:transform .5s cubic-bezier(.34,1.56,.64,1),background .4s ease,box-shadow .4s ease}
+.tema-sw.compact .tema-orb{width:18px;height:18px}
+html[data-tema="gelap"] .tema-orb{transform:translateX(26px);
+  background:linear-gradient(135deg,#f8fafc 0%,#e2e8f0 60%,#cbd5e1 100%);
+  box-shadow:0 0 10px rgba(226,232,240,.65),inset -2px -2px 4px rgba(100,116,139,.45)}
+html[data-tema="gelap"] .tema-sw.compact .tema-orb{transform:translateX(24px)}
+.tema-orb svg{position:absolute;width:12px;height:12px;transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .35s ease}
+.tema-sun{color:#78350f;opacity:1;transform:rotate(0deg) scale(1)}
+.tema-moon{color:#334155;opacity:0;transform:rotate(-90deg) scale(0)}
+html[data-tema="gelap"] .tema-sun{opacity:0;transform:rotate(90deg) scale(0)}
+html[data-tema="gelap"] .tema-moon{opacity:1;transform:rotate(0deg) scale(1)}
+
+/* Transisi halus saat ganti Mode Siang <-> Mode Malam */
+html.tema-transisi body,html.tema-transisi .bg-app,html.tema-transisi .kartu,html.tema-transisi .nav-bar,
+html.tema-transisi .aksi button,html.tema-transisi input,html.tema-transisi select{
+  transition:background-color .28s ease,background .28s ease,color .22s ease,border-color .26s ease}
+@media (prefers-reduced-motion:reduce){
+  .tema-sw,.tema-stars i,.tema-cloud,.tema-orb,.tema-orb svg,html.tema-transisi *{transition:none!important}
+}
 
 /* ================= v5: latar gradien (sama dengan login) + gerak tombol ================= */
 html{background:#04152a}
@@ -485,6 +531,7 @@ body{background:transparent}
 :root{--bayang:0 6px 22px rgba(0,10,30,.22)}
 .bg-app{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
   background:radial-gradient(120% 90% at 50% 0%,#0d5aa6 0%,#072b4f 48%,#04152a 100%)}
+html[data-tema="gelap"] .bg-app{background:radial-gradient(120% 90% at 50% 0%,#082548 0%,#041428 52%,#020914 100%)}
 .bg-app .lg-orb{filter:none;will-change:transform}   /* gradien lembut, bukan blur: lebih ringan di HP */
 .bg-app .lg-orb.a{width:560px;height:560px;left:-220px;top:-200px;opacity:1;background:radial-gradient(closest-side,rgba(30,139,255,.5),rgba(30,139,255,0))}
 .bg-app .lg-orb.b{width:480px;height:480px;right:-200px;bottom:-200px;opacity:1;background:radial-gradient(closest-side,rgba(246,194,0,.2),rgba(246,194,0,0))}
@@ -649,7 +696,7 @@ html:not(.kunci) .nav{animation:navMasuk .5s .1s cubic-bezier(.2,.8,.2,1) backwa
    - gerak hanya memakai transform & opacity (dikerjakan GPU) -> tetap mulus
    HP / tablet kecil tidak berubah sama sekali.
    ===================================================================== */
-.nav-brand,.nav-hint,.nav-kbd,.nav-keluar{display:none}
+.nav-brand,.nav-hint,.nav-kbd,.nav .nav-keluar,.nav .nav-tema{display:none}
 @media screen and (min-width:1100px){
   .nav-bub{display:block}
   .nav button.aktif::before{display:none}
@@ -707,12 +754,22 @@ html:not(.kunci) .nav{animation:navMasuk .5s .1s cubic-bezier(.2,.8,.2,1) backwa
     .nav button:not(.aktif):hover .ic{transform:translate3d(2px,0,0) scale(1.06)}
   }
 
-  /* tombol Keluar di sidebar: tersedia di semua menu (tombol lama di hero disembunyikan di laptop) */
-  #btnKeluar{display:none!important}
+  /* tombol Mode Siang/Malam & Keluar di sidebar laptop (kontrol di hero disembunyikan di laptop) */
+  #btnKeluar,#btnTemaHero,.hero-kanan{display:none!important}
+  .nav button.nav-tema{display:flex;width:100%;height:auto;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;
+    margin-top:auto;margin-bottom:6px;padding:10px 12px;border-radius:16px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);color:#f1f5f9;cursor:pointer}
+  .nav button.nav-tema:active{transform:scale(.98)}
+  .nav-tema-teks{min-width:0;text-align:left}
+  .nav-tema-teks b{display:block;font-size:13px;line-height:1.2;color:#fff}
+  .nav-tema-teks small{display:block;font-size:11px;line-height:1.2;color:rgba(226,236,248,.68);margin-top:2px}
   .nav button.nav-keluar{display:flex;margin-bottom:12px;color:rgba(255,190,190,.9)}
-  .nav-keluar{margin-top:auto}
+  .nav-keluar{margin-top:0}
   .nav-keluar+.nav-hint{margin-top:0}
-  @media (hover:hover){.nav button.nav-keluar:hover{background:rgba(239,107,107,.18);color:#ffc4c4}}
+  @media (hover:hover){
+    .nav button.nav-tema:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2)}
+    .nav button.nav-keluar:hover{background:rgba(239,107,107,.18);color:#ffc4c4}
+  }
 
   /* ----- kartu: sedikit lebih lega, tepi halus ----- */
   .kartu{padding:20px 22px;border-radius:20px;border:1px solid rgba(120,160,200,.18)}
@@ -1122,7 +1179,10 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
       <div class="judul">
         <span class="bolt" id="heroIkon"><svg class="ikk k-pln" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
         <div><h1 id="heroJudul">Catat Token PLN</h1><small id="tglHariIni">Pembelian token &amp; arsip nota</small></div>
-        <button type="button" class="keluar" id="btnKeluar" title="Keluar" aria-label="Keluar (kunci aplikasi)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button>
+        <div class="hero-kanan">
+          <button type="button" class="tema-sw compact" id="btnTemaHero" role="switch" aria-checked="false" aria-label="Ubah Mode Siang atau Mode Malam" title="Ubah Mode Siang / Mode Malam" data-tema-sw></button>
+          <button type="button" class="keluar" id="btnKeluar" title="Keluar" aria-label="Keluar (kunci aplikasi)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button>
+        </div>
       </div>
       <div class="total-all">
         <small id="sAllLabel">Total keseluruhan (sejak awal)</small>
@@ -1462,6 +1522,10 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
   <button type="button" id="nav-laporan" data-go="laporan"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Laporan</button>
   <button type="button" id="nav-kurs" data-go="kurs"><svg class="ic" viewBox="0 0 24 24"><path d="M3 8h13"/><path d="m12.5 4.5 3.5 3.5-3.5 3.5"/><path d="M21 16H8"/><path d="m11.5 12.5-3.5 3.5 3.5 3.5"/></svg>Kurs</button>
   <button type="button" id="nav-pengaturan" data-go="pengaturan"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Atur</button>
+  <button type="button" class="nav-tema" id="navTemaBtn" role="switch" aria-checked="false" aria-label="Ubah Mode Siang atau Mode Malam">
+    <span class="nav-tema-teks"><b id="navTemaJudul">Mode Siang</b><small id="navTemaSub">Tampilan terang</small></span>
+    <span class="tema-sw" aria-hidden="true" data-tema-sw></span>
+  </button>
   <button type="button" class="nav-keluar" id="navKeluar" title="Keluar (kunci aplikasi)" aria-label="Keluar (kunci aplikasi)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Keluar</button>
   <div class="nav-hint" aria-hidden="true">Pintasan keyboard: tekan <kbd>1</kbd>–<kbd>6</kbd> untuk pindah menu.</div>
 </nav>
@@ -1690,7 +1754,7 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
   // ╔══════════════════════════════════════════════════════════════╗
   // ║  TEMPEL DISINI  →  URL Web App Code.gs (berakhiran /exec)    ║
   // ╚══════════════════════════════════════════════════════════════╝
-  var URL_CODE_GS = 'https://script.google.com/macros/s/AKfycbypdJUppzgIdlf5CnkBbf5SDRpRL4yYOIY928Me5hvSAzsVjH8hRSzAlshIJwR0GnWqzg/exec';
+  var URL_CODE_GS = 'https://script.google.com/macros/s/AKfycbwB5GH8KqgQge1XSdzeEH5hmLokSVajR5-K3o5NM9O0da7r1tqTZPtOX9Bg9jXpEQg3NQ/exec';
 
   var BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
   var HARI = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
@@ -3828,15 +3892,43 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
   }
 
   /* ---------- tema ---------- */
+  (function isiVisualSwitchTema() {
+    var visual =
+      '<span class="tema-stars" aria-hidden="true"><i></i><i></i><i></i></span>' +
+      '<svg class="tema-cloud" viewBox="0 0 24 14" aria-hidden="true"><path d="M5.5 12h12.2a3.3 3.3 0 0 0 .4-6.58A4.6 4.6 0 0 0 9.4 4.2 3.7 3.7 0 0 0 5.5 12Z"/></svg>' +
+      '<span class="tema-orb" aria-hidden="true">' +
+        '<svg class="tema-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>' +
+        '<svg class="tema-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 14.2A7.8 7.8 0 0 1 9.8 4.5a7.5 7.5 0 1 0 9.7 9.7Z"/></svg>' +
+      '</span>';
+    document.querySelectorAll('[data-tema-sw]').forEach(function (el) { el.innerHTML = visual; });
+  })();
   function terapkanTema() {
     var p = 'sistem';
     try { p = localStorage.getItem('pln_tema') || 'sistem'; } catch (e) {}
     var gelap = p === 'gelap' || (p === 'sistem' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.setAttribute('data-tema', gelap ? 'gelap' : 'terang');
     var mt = document.querySelector('meta[name="theme-color"]');
-    if (mt) mt.setAttribute('content', gelap ? '#08467f' : '#0b5ea8');
+    if (mt) mt.setAttribute('content', gelap ? '#082548' : '#0b5ea8');
     if ($('setTema')) $('setTema').value = p;
+    if ($('navTemaJudul')) $('navTemaJudul').textContent = gelap ? 'Mode Malam' : 'Mode Siang';
+    if ($('navTemaSub')) $('navTemaSub').textContent = gelap ? 'Nyaman di mata' : 'Cahaya terang';
+    [$('navTemaBtn'), $('btnTemaHero')].forEach(function (btn) {
+      if (!btn) return;
+      btn.setAttribute('aria-checked', gelap ? 'true' : 'false');
+      btn.setAttribute('aria-label', gelap ? 'Mode Malam aktif, klik untuk ubah ke Mode Siang' : 'Mode Siang aktif, klik untuk ubah ke Mode Malam');
+    });
   }
+  function gantiTemaCepat() {
+    var root = document.documentElement;
+    root.classList.add('tema-transisi');
+    setTimeout(function () { root.classList.remove('tema-transisi'); }, 340);
+    var sedangGelap = root.getAttribute('data-tema') === 'gelap';
+    var target = sedangGelap ? 'terang' : 'gelap';
+    try { localStorage.setItem('pln_tema', target); } catch (e) {}
+    terapkanTema();
+  }
+  if ($('navTemaBtn')) $('navTemaBtn').addEventListener('click', gantiTemaCepat);
+  if ($('btnTemaHero')) $('btnTemaHero').addEventListener('click', gantiTemaCepat);
   $('setTema').onchange = function () {
     try { localStorage.setItem('pln_tema', this.value); } catch (e) {}
     terapkanTema();
