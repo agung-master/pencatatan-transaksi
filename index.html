@@ -1690,7 +1690,7 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
   // ╔══════════════════════════════════════════════════════════════╗
   // ║  TEMPEL DISINI  →  URL Web App Code.gs (berakhiran /exec)    ║
   // ╚══════════════════════════════════════════════════════════════╝
-  var URL_CODE_GS = 'https://script.google.com/macros/s/AKfycbwK3kTNuk1shQRdy7n2bxkfh_1vdC52T2AbszhYxOPDjYrhbtOYtdDv3Qr2QMQW7GzNVQ/exec';
+  var URL_CODE_GS = 'https://script.google.com/macros/s/AKfycbypdJUppzgIdlf5CnkBbf5SDRpRL4yYOIY928Me5hvSAzsVjH8hRSzAlshIJwR0GnWqzg/exec';
 
   var BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
   var HARI = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
@@ -1821,7 +1821,7 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
     })();
     if (dedupKey) {
       _inflight[dedupKey] = p;
-      p.finally(function () { delete _inflight[dedupKey]; });
+      p.finally(function () { delete _inflight[dedupKey]; }).catch(function () {});
     }
     return p;
   }
@@ -3560,6 +3560,12 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
       clientHari: (!forceServer && !S.paksa && S.hariIni) ? S.hariIni : '',
       force: !!(forceServer || S.paksa)
     });
+    if (b && b.perluPin) {
+      try { localStorage.setItem('pln_perlu_pin', '1'); } catch (x) {}
+      idleAktif = true; catatAktif();
+      Login.panjang(b.pinPanjang || 0);
+      throw new Error('PIN diperlukan.');
+    }
     if (b && b.unchanged) {
       if (b.status) {
         try { localStorage.setItem('pln_perlu_pin', b.status.perluPin ? '1' : '0'); } catch (x) {}
@@ -3753,28 +3759,63 @@ html[data-tema="gelap"] .ks-tile .tag.live{background:#173a27;color:#6fdc9d}
 
   async function boot() {
     var adaLokal = false;
-    try {
-      var perluPinLokal = false;
-      try { perluPinLokal = localStorage.getItem('pln_perlu_pin') === '1'; } catch (x) {}
-      if (!(perluPinLokal && !PIN)) {
-        var cached = await CacheDB.load();
-        if (cached && cached.init && (!cached.status || !cached.status.perluPin || PIN)) {
-          terapkanBundle(cached, true);
-          bukaApp();
-          adaLokal = true;
-          setTimeout(function () { Onb.cek(); }, 900);
-          if (S.view === 'riwayat') muatRiwayat();
-          if (S.view === 'laporan') muatLaporan();
+    var perluPinLokal = false;
+    try { perluPinLokal = localStorage.getItem('pln_perlu_pin') === '1'; } catch (x) {}
+
+    if (perluPinLokal && !PIN) {
+      tampilPin('');
+      run('statusAwal').then(function (st) {
+        if (!st) return;
+        try { localStorage.setItem('pln_perlu_pin', st.perluPin ? '1' : '0'); } catch (x) {}
+        idleAktif = !!st.perluPin; catatAktif();
+        Login.panjang(st.perluPin ? st.pinPanjang : 0);
+        if (!st.perluPin) {
+          muatAwal(false).catch(function () {});
         }
+      }).catch(function () {});
+      return;
+    }
+
+    try {
+      var cached = await CacheDB.load();
+      if (cached && cached.init && (!cached.status || !cached.status.perluPin || PIN)) {
+        terapkanBundle(cached, true);
+        bukaApp();
+        adaLokal = true;
+        setTimeout(function () { Onb.cek(); }, 900);
+        if (S.view === 'riwayat') muatRiwayat();
+        if (S.view === 'laporan') muatLaporan();
       }
     } catch (e) {}
+
+    if (!adaLokal && !PIN) {
+      try {
+        var s = await run('statusAwal');
+        if (s) {
+          try { localStorage.setItem('pln_perlu_pin', s.perluPin ? '1' : '0'); } catch (x) {}
+          idleAktif = !!s.perluPin; catatAktif();
+          Login.panjang(s.perluPin ? s.pinPanjang : 0);
+          if (s.perluPin) {
+            tampilPin('');
+            return;
+          }
+        }
+      } catch (e) {
+        bukaApp();
+        tampilGalat(e.message);
+        $('terbaruIsi').innerHTML = keadaanHtml('kosong', 'Data belum tersedia', 'Daftar transaksi akan muncul setelah koneksi pulih.');
+        $('trenSvg').innerHTML = '<div class="kosong galat">Grafik belum tersedia.</div>';
+        return;
+      }
+    }
 
     try {
       await muatAwal(false);
     } catch (e) {
-      if (/PIN/.test(e.message)) {
+      if (/PIN/i.test(e.message)) {
         CacheDB.clear();
-        tampilPin(e.message === 'PIN diperlukan.' ? '' : e.message);
+        var bolehTampilPesan = !!PIN || /Terlalu banyak|Dikunci/i.test(e.message);
+        tampilPin(bolehTampilPesan ? e.message : '');
       } else if (!adaLokal) {
         bukaApp();                         // kegagalan non-PIN (mis. koneksi): tampilkan dashboard agar pesan & tombol "Coba lagi" terlihat
         tampilGalat(e.message);
